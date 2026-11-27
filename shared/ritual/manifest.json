@@ -1,0 +1,151 @@
+{
+ "master": {
+  "file": "../pipe-cutout.png",
+  "w": 1024,
+  "h": 1536,
+  "note": "anchor coords are master cut-out px (y negative = above canvas top); pivot = part-fraction placed at anchor",
+  "seat": {
+   "tube_top_y": 28,
+   "tube_x0": 458,
+   "tube_x1": 565,
+   "tray_y": 130
+  }
+ },
+ "parts": {
+  "bowl-empty": {
+   "file": "bowl-empty.png",
+   "w": 915,
+   "h": 881,
+   "scale": 0.255,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": [
+    511,
+    36
+   ],
+   "note": "Foot base sits on top of the master stem tube (tube top y~28, tube width ~107px); bowl cup width ~45% of tray, bowl height ~14.6% of pipe height."
+  },
+  "bowl-packed": {
+   "file": "bowl-packed.png",
+   "w": 914,
+   "h": 1011,
+   "scale": 0.255,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": [
+    511,
+    36
+   ],
+   "note": "Same bowl/pivot as bowl-empty; neutral brown-grey tobacco mound, tint in shader."
+  },
+  "bowl-foiled": {
+   "file": "bowl-foiled.png",
+   "w": 919,
+   "h": 887,
+   "scale": 0.255,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": [
+    511,
+    36
+   ],
+   "note": "Same pivot; smooth foil, no holes (draw holes later). Foil top-ellipse centre ~ (0.5,0.19) of image."
+  },
+  "coals-unlit": {
+   "file": "coals-unlit.png",
+   "w": 1092,
+   "h": 504,
+   "scale": 0.163,
+   "pivot": [
+    0.5,
+    0.8
+   ],
+   "anchor": [
+    511,
+    -145
+   ],
+   "note": "3 cubes resting on foil top, pivot bottom-centre-ish; ~80% of foil width."
+  },
+  "coals-lit": {
+   "file": "coals-lit.png",
+   "w": 1092,
+   "h": 504,
+   "scale": 0.163,
+   "pivot": [
+    0.5,
+    0.8
+   ],
+   "anchor": [
+    511,
+    -145
+   ],
+   "note": "Same pivot as coals-unlit; crossfade for ignition glow."
+  },
+  "tongs": {
+   "file": "tongs.png",
+   "w": 912,
+   "h": 773,
+   "scale": 0.36,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anchor": [
+    840,
+    -190
+   ],
+   "note": "Hover upper-right of bowl; pivot = image centre; animate in/out diagonally."
+  },
+  "hose": {
+   "file": "hose.png",
+   "w": 1318,
+   "h": 778,
+   "scale": 0.3,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anchor": [
+    900,
+    1430
+   ],
+   "note": "Optional; coil lies on the ground lower-right of the vase; not in preview."
+  },
+  "bowl-foiled-555": {
+   "file": "bowl-foiled-555.png",
+   "w": 919,
+   "h": 887,
+   "scale": 0.255,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": [
+    511,
+    36
+   ],
+   "note": "Same canvas/anchor/scale as bowl-foiled; foil pierced with 555 (3x30 holes) + 26 rim holes; crossfade from bowl-foiled."
+  },
+  "bowl-foiled-555-mask": {
+   "file": "bowl-foiled-555-mask.png",
+   "w": 919,
+   "h": 887,
+   "scale": 0.255,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": [
+    511,
+    36
+   ],
+   "note": "Grayscale hole-order mask, same canvas as bowl-foiled; holes = white dots, brightness 30..255 ascending with punch order (digit1,2,3 along stroke, then rim); threshold to reveal progressively."
+  }
+ }
+}

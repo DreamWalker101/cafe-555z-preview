@@ -1,0 +1,287 @@
+{
+ "note": "Garnish: place sprite so its bottom-centre (pivot [0.5,0.85]) sits on the bowl rim ellipse; scale_in_bowl_px multiplies the sprite px to bowl-packed canvas px (914x1011). width_frac_of_cup is the target piece width vs the cup width (~880px). Mask: white=tobacco mound, same canvas as bowl-packed.",
+ "mask": {
+  "file": "bowl-packed-mound-mask.png",
+  "w": 914,
+  "h": 1011,
+  "aligned_to": "../ritual/bowl-packed.png",
+  "rim_ellipse_hint_bowl_px": {
+   "cx": 457,
+   "cy": 300,
+   "rx": 435,
+   "ry": 135,
+   "front_lip_y": 432,
+   "back_lip_y": 165
+  }
+ },
+ "sprites": {
+  "apple-slice": {
+   "file": "apple-slice.png",
+   "webp": "apple-slice.webp",
+   "w": 480,
+   "h": 348,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.27,
+   "scale_in_bowl_px": 0.495
+  },
+  "watermelon-wedge": {
+   "file": "watermelon-wedge.png",
+   "webp": "watermelon-wedge.webp",
+   "w": 480,
+   "h": 464,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.25,
+   "scale_in_bowl_px": 0.4583
+  },
+  "melon-slice": {
+   "file": "melon-slice.png",
+   "webp": "melon-slice.webp",
+   "w": 480,
+   "h": 315,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.27,
+   "scale_in_bowl_px": 0.495
+  },
+  "pomegranate-half": {
+   "file": "pomegranate-half.png",
+   "webp": "pomegranate-half.webp",
+   "w": 462,
+   "h": 480,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.22,
+   "scale_in_bowl_px": 0.419
+  },
+  "strawberry": {
+   "file": "strawberry.png",
+   "webp": "strawberry.webp",
+   "w": 375,
+   "h": 480,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.18,
+   "scale_in_bowl_px": 0.4224
+  },
+  "lemon-wheel": {
+   "file": "lemon-wheel.png",
+   "webp": "lemon-wheel.webp",
+   "w": 480,
+   "h": 426,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.24,
+   "scale_in_bowl_px": 0.44
+  },
+  "orange-wheel": {
+   "file": "orange-wheel.png",
+   "webp": "orange-wheel.webp",
+   "w": 474,
+   "h": 480,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.24,
+   "scale_in_bowl_px": 0.4456
+  },
+  "grape-cluster": {
+   "file": "grape-cluster.png",
+   "webp": "grape-cluster.webp",
+   "w": 372,
+   "h": 480,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.2,
+   "scale_in_bowl_px": 0.4731
+  },
+  "mint-sprig": {
+   "file": "mint-sprig.png",
+   "webp": "mint-sprig.webp",
+   "w": 480,
+   "h": 368,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.26,
+   "scale_in_bowl_px": 0.4767
+  },
+  "kiwi-slice": {
+   "file": "kiwi-slice.png",
+   "webp": "kiwi-slice.webp",
+   "w": 480,
+   "h": 427,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.22,
+   "scale_in_bowl_px": 0.4033
+  },
+  "peach-slice": {
+   "file": "peach-slice.png",
+   "webp": "peach-slice.webp",
+   "w": 480,
+   "h": 367,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.25,
+   "scale_in_bowl_px": 0.4583
+  },
+  "cherry-pair": {
+   "file": "cherry-pair.png",
+   "webp": "cherry-pair.webp",
+   "w": 440,
+   "h": 480,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.19,
+   "scale_in_bowl_px": 0.38
+  },
+  "guava-half": {
+   "file": "guava-half.png",
+   "webp": "guava-half.webp",
+   "w": 480,
+   "h": 429,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.22,
+   "scale_in_bowl_px": 0.4033
+  },
+  "coconut-piece": {
+   "file": "coconut-piece.png",
+   "webp": "coconut-piece.webp",
+   "w": 480,
+   "h": 352,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.22,
+   "scale_in_bowl_px": 0.4033
+  },
+  "raspberries": {
+   "file": "raspberries.png",
+   "webp": "raspberries.webp",
+   "w": 480,
+   "h": 379,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.2,
+   "scale_in_bowl_px": 0.3667
+  },
+  "blueberries": {
+   "file": "blueberries.png",
+   "webp": "blueberries.webp",
+   "w": 480,
+   "h": 327,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.19,
+   "scale_in_bowl_px": 0.3483
+  },
+  "mango-cubes": {
+   "file": "mango-cubes.png",
+   "webp": "mango-cubes.webp",
+   "w": 480,
+   "h": 393,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.23,
+   "scale_in_bowl_px": 0.4217
+  },
+  "lychee": {
+   "file": "lychee.png",
+   "webp": "lychee.webp",
+   "w": 480,
+   "h": 365,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.26,
+   "scale_in_bowl_px": 0.4767
+  },
+  "ice-cubes": {
+   "file": "ice-cubes.png",
+   "webp": "ice-cubes.webp",
+   "w": 480,
+   "h": 440,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.22,
+   "scale_in_bowl_px": 0.4033
+  },
+  "paan-leaf": {
+   "file": "paan-leaf.png",
+   "webp": "paan-leaf.webp",
+   "w": 442,
+   "h": 480,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.22,
+   "scale_in_bowl_px": 0.438
+  },
+  "rose-petals": {
+   "file": "rose-petals.png",
+   "webp": "rose-petals.webp",
+   "w": 480,
+   "h": 386,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "width_frac_of_cup": 0.26,
+   "scale_in_bowl_px": 0.4767
+  }
+ },
+ "pineapple-head": {
+  "file": "pineapple-head.png",
+  "webp": "pineapple-head.webp",
+  "w": 852,
+  "h": 1033,
+  "scale": 0.2844,
+  "pivot": [
+   0.5,
+   1.0
+  ],
+  "anchor": [
+   511,
+   36
+  ],
+  "note": "Same placement as ritual bowl-packed (neck bottom-centre on stem tube top, tube_top_y~28). Foil top is at roughly (0.5,0.30) of image; coals sit there. Adjust scale if neck looks wide vs tube (107px)."
+ }
+}

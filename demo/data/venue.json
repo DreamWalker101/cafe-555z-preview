@@ -1,0 +1,28 @@
+{
+  "_note": "Every value here is an UNCONFIRMED placeholder. Swap for the client's real details (CLIENT-UPDATE.md Qs 4-7, 11).",
+  "name": "555’z Cafe",
+  "timezone": "Europe/London",
+  "address": { "lines": ["[Address line 1]", "[Town]", "[Postcode]"], "mapsUrl": "https://maps.google.com/?q=[Address]" },
+  "phone": "[Phone]",
+  "phoneTel": "",
+  "whatsapp": "440000000000",
+  "email": "[Email]",
+  "hoursNote": "Mon–Sun 17:00–01:00 (TBC)",
+  "hours": {
+    "mon": ["17:00", "01:00"], "tue": ["17:00", "01:00"], "wed": ["17:00", "01:00"], "thu": ["17:00", "01:00"],
+    "fri": ["17:00", "01:00"], "sat": ["17:00", "01:00"], "sun": ["17:00", "01:00"]
+  },
+  "socials": [
+    { "label": "Instagram", "href": "#" },
+    { "label": "TikTok", "href": "#" },
+    { "label": "Facebook", "href": "#" },
+    { "label": "Google", "href": "#" }
+  ],
+  "reviews": { "rating": null, "count": null, "googleUrl": "#" },
+  "events": [
+    { "day": "[Day]", "title": "Match nights", "text": "Big games on the screen, a table with a good view. Fixtures to be confirmed." },
+    { "day": "[Day]", "title": "Live music", "text": "An evening of live sets in the open-air area. Line-up to be confirmed." },
+    { "day": "[Day]", "title": "Chai & carrom", "text": "A slower night: Irani chai, board games, no rush. Details to be confirmed." }
+  ],
+  "easter": { "message": "5:55 — the hour of the three fives. Pull up a chair; we’re glad you’re here." }
+}

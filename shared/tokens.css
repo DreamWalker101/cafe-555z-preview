@@ -1,0 +1,97 @@
+/* 555'z Cafe - design tokens draft.
+   Brand swap = edit ONLY the "brand layer" block (--brand-*). Everything else derives from it.
+   Contrast ratios computed (WCAG 2.x) and noted inline. */
+
+:root {
+  /* ===== BRAND LAYER (client swaps these) ===== */
+  --brand-bg:        #0F0D12; /* Bidri Night: gunmetal-black w/ violet cast */
+  --brand-surface:   #1A151C;
+  --brand-surface-2: #241C26;
+  --brand-text:      #F4EBDD; /* pearl ivory */
+  --brand-muted:     #B7A994;
+  --brand-accent-1:  #D4AF6A; /* antique gold */
+  --brand-accent-2:  #7A1F36; /* burgundy (fills, not text) */
+  --brand-rose:      #D77A8A; /* burgundy lifted for text on dark */
+  --brand-ember:     #E8742C; /* glow / hot coal */
+  --brand-line:      #3A2F3C;
+
+  /* ===== SEMANTIC LAYER (components use only these) ===== */
+  --bg: var(--brand-bg);
+  --surface: var(--brand-surface);
+  --surface-2: var(--brand-surface-2);
+  --text: var(--brand-text);          /* on bg 16.4:1, on surface 15.2:1 */
+  --text-muted: var(--brand-muted);   /* on bg 8.4:1, on surface 7.8:1 */
+  --accent: var(--brand-accent-1);    /* on bg 9.3:1, on surface 8.7:1 */
+  --accent-ink: var(--brand-bg);      /* text on gold buttons 9.3:1 */
+  --accent-deep: var(--brand-accent-2);
+  --accent-soft: var(--brand-rose);   /* on bg 6.5:1 */
+  --ember: var(--brand-ember);        /* on bg 6.4:1 */
+  --line: var(--brand-line);
+  --gold-line: color-mix(in srgb, var(--brand-accent-1) 45%, transparent);
+  --glow: 0 0 40px color-mix(in srgb, var(--brand-ember) 35%, transparent);
+  --ornament-opacity: .14; /* jaali / Charminar watermark */
+
+  /* ===== TYPE ===== */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-heading: "DM Serif Display", "Cormorant Garamond", serif;
+  --font-body: "Jost", "Inter", system-ui, sans-serif;
+  --font-script: "Pinyon Script", "Great Vibes", cursive; /* logo z only */
+  --font-accent: "Cormorant Garamond", Georgia, serif; /* italic accent lines (type.css overrides per data-font) */
+  --num-style: lining-nums; /* use font-variant-numeric on 555'z */
+
+  /* scale, 1.250 major third, fluid */
+  --fs-xs: .8rem;
+  --fs-sm: .9rem;
+  --fs-base: clamp(1rem, .96rem + .2vw, 1.0625rem);
+  --fs-lg: clamp(1.2rem, 1.1rem + .5vw, 1.4rem);
+  --fs-xl: clamp(1.5rem, 1.3rem + 1vw, 1.95rem);
+  --fs-2xl: clamp(2rem, 1.6rem + 2vw, 3.05rem);
+  --fs-3xl: clamp(2.8rem, 2rem + 4vw, 4.75rem);
+  --fs-hero: clamp(4rem, 2.5rem + 9vw, 9rem); /* "555'z" */
+  --lh-tight: 1.05; --lh-body: 1.6;
+  --tracking-caps: .18em;
+
+  /* space + radius */
+  --space-1: .25rem; --space-2: .5rem; --space-3: 1rem; --space-4: 1.5rem;
+  --space-5: 2.5rem; --space-6: 4rem; --space-7: 6rem;
+  --radius: 2px; --radius-arch: 999px 999px 0 0;
+}
+
+/* ===== LIGHT VARIANT (derived from banner; ivory + burgundy) =====
+   text 15.9, muted 6.0, burgundy 10.4, dark-gold 4.9 (large/UI only; bright gold B08A3E fails: 2.9) */
+:root[data-theme="light"] {
+  --brand-bg: #FAF4E8; --brand-surface: #FFFFFF; --brand-surface-2: #F1E7D3;
+  --brand-text: #2B1218; --brand-muted: #6B5A52;
+  --brand-accent-1: #8A6420; --brand-accent-2: #6E1A2C; --brand-rose: #6E1A2C;
+  --brand-ember: #C2571A; --brand-line: #DCCBA8;
+  --ornament-opacity: .22;
+}
+
+/* ===== ALTERNATE B: "Nizam Velvet" (burgundy-aubergine + brighter gold) =====
+   text 16.2, muted 8.5, gold 9.7 on bg
+:root[data-palette="velvet"] {
+  --brand-bg: #1C0B14; --brand-surface: #2A1020; --brand-surface-2: #371829;
+  --brand-text: #F6ECDD; --brand-muted: #C2A998;
+  --brand-accent-1: #D9B46C; --brand-accent-2: #8C2A45; --brand-rose: #E08C9A;
+  --brand-ember: #F08A3C; --brand-line: #4A2338;
+}
+*/
+
+/* ===== ALTERNATE C: "Deccan Emerald" (deep teal-green, pearl + brass) =====
+   text 15.4, muted 8.9, gold 8.2 on bg
+:root[data-palette="emerald"] {
+  --brand-bg: #0B1714; --brand-surface: #12231F; --brand-surface-2: #1A302A;
+  --brand-text: #F1EBDD; --brand-muted: #A9B8AE;
+  --brand-accent-1: #CFA85F; --brand-accent-2: #7A1F36; --brand-rose: #D98A8F;
+  --brand-ember: #E8742C; --brand-line: #2A423A;
+}
+*/
+
+/* 555'z hero helper */
+.brand-numerals {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.02em;
+}
+.brand-numerals .z { font-size: .62em; vertical-align: .38em; font-style: italic; font-family: var(--font-script); letter-spacing: 0; }

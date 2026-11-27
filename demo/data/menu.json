@@ -1,0 +1,752 @@
+{
+ "compliance": "full",
+ "currency": "GBP",
+ "default": "double-apple",
+ "disclaimer": "18+ only. Shisha contains tobacco and is harmful to health.",
+ "indicative": "Tasting notes and meters are indicative.",
+ "tiers": [
+  {
+   "id": "classic",
+   "label": "Classic",
+   "price": 20,
+   "currency": "GBP"
+  },
+  {
+   "id": "premium",
+   "label": "Premium",
+   "price": 25,
+   "currency": "GBP"
+  }
+ ],
+ "extras": [
+  {
+   "id": "ice-pipe",
+   "label": "Ice Pipe",
+   "price": 2,
+   "kind": "addon"
+  },
+  {
+   "id": "pineapple-head",
+   "label": "Pineapple Head",
+   "price": 35,
+   "kind": "replace"
+  }
+ ],
+ "families": [
+  {
+   "id": "orchard",
+   "name": "Orchard",
+   "blurb": "Orchard fruit and stone fruit, sweet and rounded.",
+   "color": "#9ccf5a"
+  },
+  {
+   "id": "berry",
+   "name": "Berry & Bloom",
+   "blurb": "Berries, blossom and a little blush.",
+   "color": "#e8638d"
+  },
+  {
+   "id": "cool",
+   "name": "Cool & Fresh",
+   "blurb": "Mint, citrus and a clean cool finish.",
+   "color": "#62d4b8"
+  },
+  {
+   "id": "tropical",
+   "name": "Tropical",
+   "blurb": "Sun-ripe melon, mango and island cream.",
+   "color": "#f5a247"
+  },
+  {
+   "id": "signature",
+   "name": "House Signatures",
+   "blurb": "The blends we are known for. Paan, fizz and sweets.",
+   "color": "#b07ae0"
+  }
+ ],
+ "flavours": [
+  {
+   "id": "double-apple",
+   "name": "Double Apple",
+   "tier": "classic",
+   "family": "orchard",
+   "available": true,
+   "colors": {
+    "leaf": "#7f9a2e",
+    "glow": "#b7d35a",
+    "smoke": "#e6f0c4"
+   },
+   "garnish": [
+    "apple"
+   ],
+   "note": "Sweet red and green apple with a whisper of aniseed. The one everyone starts with.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 4,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "tier": "classic",
+   "family": "orchard",
+   "available": true,
+   "colors": {
+    "leaf": "#d98a5c",
+    "glow": "#f7b88c",
+    "smoke": "#fde5d2"
+   },
+   "garnish": [
+    "peach"
+   ],
+   "note": "Soft, velvety stone fruit. Smooth as a summer evening.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 4,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "cherry",
+   "name": "Cherry",
+   "tier": "classic",
+   "family": "orchard",
+   "available": true,
+   "colors": {
+    "leaf": "#8f1630",
+    "glow": "#e04868",
+    "smoke": "#f5c8d0"
+   },
+   "garnish": [
+    "cherry"
+   ],
+   "note": "Deep, dark and just a bit cheeky.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 4,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "pomegranate",
+   "name": "Pomegranate",
+   "tier": "classic",
+   "family": "orchard",
+   "available": true,
+   "colors": {
+    "leaf": "#9c1f3f",
+    "glow": "#e0537a",
+    "smoke": "#f6cdd8"
+   },
+   "garnish": [
+    "pomegranate"
+   ],
+   "note": "Jewel-red and tart, a nod to the Deccan orchards.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 3,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "grape",
+   "name": "Grape",
+   "tier": "classic",
+   "family": "orchard",
+   "available": true,
+   "colors": {
+    "leaf": "#6b3a8c",
+    "glow": "#a574d1",
+    "smoke": "#e5d3f5"
+   },
+   "garnish": [
+    "grapes"
+   ],
+   "note": "Dark, juicy and a little nostalgic.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 4,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "tier": "classic",
+   "family": "orchard",
+   "available": true,
+   "colors": {
+    "leaf": "#6fa02a",
+    "glow": "#a5d85a",
+    "smoke": "#e2f3c3"
+   },
+   "garnish": [
+    "kiwi"
+   ],
+   "note": "Tangy-sweet with a tropical bite.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 3,
+    "cooling": 2
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "tier": "classic",
+   "family": "berry",
+   "available": true,
+   "colors": {
+    "leaf": "#c4304f",
+    "glow": "#f06b88",
+    "smoke": "#ffd9e1"
+   },
+   "garnish": [
+    "strawberry"
+   ],
+   "note": "Ripe, sugared berries. Easy, sweet, never boring.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 5,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "frozen-raspberry",
+   "name": "Frozen Raspberry",
+   "tier": "premium",
+   "family": "berry",
+   "available": true,
+   "colors": {
+    "leaf": "#b02a55",
+    "glow": "#e8638d",
+    "smoke": "#ecdcf0"
+   },
+   "garnish": [
+    "raspberry",
+    "ice"
+   ],
+   "note": "Tart berries with an icy kick.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 3,
+    "cooling": 5
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "frozen-blueberry",
+   "name": "Frozen Blueberry",
+   "tier": "premium",
+   "family": "berry",
+   "available": true,
+   "colors": {
+    "leaf": "#3f4fa8",
+    "glow": "#7a8ff0",
+    "smoke": "#dbe4ff"
+   },
+   "garnish": [
+    "blueberry",
+    "ice"
+   ],
+   "note": "Deep blue sweetness, frost on the finish.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 3,
+    "cooling": 5
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "love-69",
+   "name": "Love 69",
+   "tier": "premium",
+   "family": "berry",
+   "available": true,
+   "colors": {
+    "leaf": "#b8305f",
+    "glow": "#ee6a98",
+    "smoke": "#fcd5e2"
+   },
+   "garnish": [
+    "strawberry",
+    "berries"
+   ],
+   "note": "Sweet, flirty and berry-forward. Share it.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 5,
+    "cooling": 3
+   },
+   "needsConfirm": true,
+   "flag": "Blend unclear: confirm actual flavour with client before launch."
+  },
+  {
+   "id": "pink",
+   "name": "Pink",
+   "tier": "premium",
+   "family": "berry",
+   "available": true,
+   "colors": {
+    "leaf": "#d96a9a",
+    "glow": "#f7a1c4",
+    "smoke": "#fde0ec"
+   },
+   "garnish": [
+    "sweets",
+    "rose"
+   ],
+   "note": "Pretty in pink: soft berry and candy-floss sweetness.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 5,
+    "cooling": 2
+   },
+   "needsConfirm": true,
+   "flag": "Blend unclear: confirm actual flavour with client before launch."
+  },
+  {
+   "id": "black-mamba",
+   "name": "Black Mamba",
+   "tier": "premium",
+   "family": "berry",
+   "available": true,
+   "colors": {
+    "leaf": "#4a2a63",
+    "glow": "#a47bd0",
+    "smoke": "#d7c9e6"
+   },
+   "garnish": [
+    "blackcurrant",
+    "berries"
+   ],
+   "note": "Dark berries and a slow, smooth strike.",
+   "meters": {
+    "intensity": 4,
+    "sweetness": 3,
+    "cooling": 3
+   },
+   "needsConfirm": true,
+   "flag": "Blend unclear (usually blackcurrant / dark berry): confirm with client."
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "tier": "classic",
+   "family": "cool",
+   "available": true,
+   "colors": {
+    "leaf": "#2f9a77",
+    "glow": "#5fd4a8",
+    "smoke": "#d4f6ea"
+   },
+   "garnish": [
+    "mint"
+   ],
+   "note": "Clean, cooling and crisp. A fresh mint-leaf finish.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 1,
+    "cooling": 5
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "tier": "classic",
+   "family": "cool",
+   "available": true,
+   "colors": {
+    "leaf": "#c9b52a",
+    "glow": "#f1e05a",
+    "smoke": "#fbf5c0"
+   },
+   "garnish": [
+    "lemon"
+   ],
+   "note": "Sharp, bright and zesty. A squeeze of sunshine.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 2,
+    "cooling": 3
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "cuban-mojito",
+   "name": "Cuban Mojito",
+   "tier": "premium",
+   "family": "cool",
+   "available": true,
+   "colors": {
+    "leaf": "#3a9a52",
+    "glow": "#6fdc86",
+    "smoke": "#d6f5dc"
+   },
+   "garnish": [
+    "mint",
+    "lime"
+   ],
+   "note": "Mint, lime and a bar-cart swagger, entirely alcohol-free.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 2,
+    "cooling": 4
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "strawberry-mojito",
+   "name": "Strawberry Mojito",
+   "tier": "premium",
+   "family": "cool",
+   "available": true,
+   "colors": {
+    "leaf": "#b84a62",
+    "glow": "#ee7f95",
+    "smoke": "#f9dbe0"
+   },
+   "garnish": [
+    "strawberry",
+    "mint"
+   ],
+   "note": "Berry-muddled mint. The garden-party pour.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 3,
+    "cooling": 4
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "blue-mist",
+   "name": "Blue Mist",
+   "tier": "premium",
+   "family": "cool",
+   "available": true,
+   "colors": {
+    "leaf": "#2f7fb8",
+    "glow": "#62b4ec",
+    "smoke": "#d8ecfa"
+   },
+   "garnish": [
+    "blueberry",
+    "ice"
+   ],
+   "note": "Cool blue haze: berries with a menthol breeze.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 3,
+    "cooling": 5
+   },
+   "needsConfirm": true,
+   "flag": "Blend unclear: confirm actual flavour with client before launch."
+  },
+  {
+   "id": "citrus-mist",
+   "name": "Citrus Mist",
+   "tier": "premium",
+   "family": "cool",
+   "available": true,
+   "colors": {
+    "leaf": "#cfc24a",
+    "glow": "#eadf74",
+    "smoke": "#f7f4cc"
+   },
+   "garnish": [
+    "lemon",
+    "orange",
+    "mint"
+   ],
+   "note": "Lemon, lime and orange with a cool mist finish.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 3,
+    "cooling": 4
+   },
+   "needsConfirm": true,
+   "flag": "Blend assumed from name: confirm with client."
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "tier": "classic",
+   "family": "tropical",
+   "available": true,
+   "colors": {
+    "leaf": "#c0394f",
+    "glow": "#ee6a7c",
+    "smoke": "#ffd6da"
+   },
+   "garnish": [
+    "watermelon"
+   ],
+   "note": "Summer-afternoon juice, ice-cold in a haze.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 5,
+    "cooling": 2
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "sweet-melon",
+   "name": "Sweet Melon",
+   "tier": "classic",
+   "family": "tropical",
+   "available": true,
+   "colors": {
+    "leaf": "#a8b45a",
+    "glow": "#d6e08a",
+    "smoke": "#f1f4cf"
+   },
+   "garnish": [
+    "melon"
+   ],
+   "note": "Honeydew soft and syrupy. Dessert, but make it smoke.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 5,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "guava",
+   "name": "Guava",
+   "tier": "classic",
+   "family": "tropical",
+   "available": true,
+   "colors": {
+    "leaf": "#d46a7e",
+    "glow": "#f59aa8",
+    "smoke": "#fde0e4"
+   },
+   "garnish": [
+    "guava"
+   ],
+   "note": "Fragrant and rosy, like a street-side juice cart.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 4,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "tier": "classic",
+   "family": "tropical",
+   "available": true,
+   "colors": {
+    "leaf": "#b89b78",
+    "glow": "#e8d6b8",
+    "smoke": "#f7f0e4"
+   },
+   "garnish": [
+    "coconut"
+   ],
+   "note": "Creamy island vibes with a toasted edge.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 4,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "frozen-mango",
+   "name": "Frozen Mango",
+   "tier": "premium",
+   "family": "tropical",
+   "available": true,
+   "colors": {
+    "leaf": "#e0902a",
+    "glow": "#f7be5a",
+    "smoke": "#fdeed0"
+   },
+   "garnish": [
+    "mango",
+    "ice"
+   ],
+   "note": "Ripe mango sweetness, chilled to the bone.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 4,
+    "cooling": 5
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "frozen-lychee",
+   "name": "Frozen Lychee",
+   "tier": "premium",
+   "family": "tropical",
+   "available": true,
+   "colors": {
+    "leaf": "#c98a9a",
+    "glow": "#f2c2cc",
+    "smoke": "#fbe8ec"
+   },
+   "garnish": [
+    "lychee",
+    "ice"
+   ],
+   "note": "Floral, delicate, and cool as rose water.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 4,
+    "cooling": 5
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "tier": "classic",
+   "family": "signature",
+   "available": true,
+   "colors": {
+    "leaf": "#d1771f",
+    "glow": "#f5a247",
+    "smoke": "#fde3c4"
+   },
+   "garnish": [
+    "orange"
+   ],
+   "note": "Sun-warmed peel and sweet segments.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 4,
+    "cooling": 1
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "pan",
+   "name": "Pan",
+   "tier": "premium",
+   "family": "signature",
+   "available": true,
+   "colors": {
+    "leaf": "#4a7a2e",
+    "glow": "#8dc064",
+    "smoke": "#e1f0cf"
+   },
+   "garnish": [
+    "paan"
+   ],
+   "note": "Betel-leaf freshness with rose and fennel sweetness. The after-biryani ritual, in smoke.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 3,
+    "cooling": 3
+   },
+   "needsConfirm": true,
+   "flag": "Flavour profile unconfirmed (paan style: rose / fennel / gulkand?): confirm with client."
+  },
+  {
+   "id": "raspberry-slush",
+   "name": "Raspberry Slush",
+   "tier": "premium",
+   "family": "signature",
+   "available": true,
+   "colors": {
+    "leaf": "#c02a60",
+    "glow": "#f0608f",
+    "smoke": "#ffd5e4"
+   },
+   "garnish": [
+    "raspberry",
+    "ice"
+   ],
+   "note": "Crushed-ice raspberry, brain-freeze optional.",
+   "meters": {
+    "intensity": 3,
+    "sweetness": 4,
+    "cooling": 4
+   },
+   "needsConfirm": false
+  },
+  {
+   "id": "iron-bru",
+   "name": "Iron Bru",
+   "tier": "premium",
+   "family": "signature",
+   "available": true,
+   "colors": {
+    "leaf": "#d4621a",
+    "glow": "#f58a3a",
+    "smoke": "#fcdcc0"
+   },
+   "garnish": [
+    "sparkle",
+    "orange"
+   ],
+   "note": "Fizzy, tangy, orange-and-ginger energy.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 5,
+    "cooling": 1
+   },
+   "needsConfirm": true,
+   "flag": "TRADEMARK: IRN-BRU is a registered mark. Confirm legal naming or rename to a generic (e.g. Orange Fizz)."
+  },
+  {
+   "id": "skittles",
+   "name": "Skittles",
+   "tier": "premium",
+   "family": "signature",
+   "available": true,
+   "colors": {
+    "leaf": "#c64fa8",
+    "glow": "#f08ad8",
+    "smoke": "#fbd9f2"
+   },
+   "garnish": [
+    "sweets"
+   ],
+   "note": "Taste the rainbow. Sugary, fruity, a little chaotic.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 5,
+    "cooling": 1
+   },
+   "needsConfirm": true,
+   "flag": "TRADEMARK: Skittles is a registered mark. Confirm legal naming or rename to a generic (e.g. Rainbow Candy)."
+  },
+  {
+   "id": "bubble-gum",
+   "name": "Bubble Gum",
+   "tier": "classic",
+   "family": "signature",
+   "available": true,
+   "colors": {
+    "leaf": "#d95fa0",
+    "glow": "#f78cc4",
+    "smoke": "#fcd9ec"
+   },
+   "garnish": [
+    "sweets"
+   ],
+   "note": "Pink, playful and pure nostalgia.",
+   "meters": {
+    "intensity": 2,
+    "sweetness": 5,
+    "cooling": 1
+   },
+   "needsConfirm": true,
+   "flag": "APPEAL TO UNDER-18s: sweet/childhood-coded flavour. Consider hiding or renaming in full-compliance mode."
+  }
+ ]
+}

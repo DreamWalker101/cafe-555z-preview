@@ -1,0 +1,31 @@
+/* type.css - Round 2 typography. Linked LAST. Driven by html[data-font="a|b|c"] (set inline in <head> from ?font=).
+   a (default) Cormorant Garamond + Jost, Cormorant Italic accents
+   b           Marcellus + Jost, Cormorant Italic accents
+   c           DM Serif Display + Jost, DM Serif Display Italic accents
+   Pinyon Script survives ONLY on the logo z (.wordmark .zz, .brand-numerals .z). */
+:root,html[data-font="a"]{--font-display:"Cormorant Garamond","Playfair Display",Georgia,serif;--font-accent:"Cormorant Garamond",Georgia,serif;--disp-w:500;--acc-scale:1}
+html[data-font="b"]{--font-display:"Marcellus","Cormorant Garamond",Georgia,serif;--font-accent:"Cormorant Garamond",Georgia,serif;--disp-w:400;--acc-scale:1}
+html[data-font="c"]{--font-display:"DM Serif Display","Cormorant Garamond",Georgia,serif;--font-heading:"DM Serif Display",Georgia,serif;--font-accent:"DM Serif Display","Cormorant Garamond",Georgia,serif;--disp-w:400;--acc-scale:.92}
+
+/* single-weight display faces: no faux bold */
+html[data-font="b"] :is(h1,h2,h3,.wordmark,.sec-head h2,.brand-numerals,.beat .line,.chai-copy h3,.bar-title,.chit-script),
+html[data-font="c"] :is(h1,h2,h3,.wordmark,.sec-head h2,.brand-numerals,.beat .line,.chai-copy h3,.bar-title,.chit-script){font-weight:400}
+
+/* accent lines: formerly Pinyon Script, now readable italic, sized down from the script sizes */
+.sec-script{font-family:var(--font-accent);font-style:italic;font-weight:500;letter-spacing:.01em;line-height:1.2;font-size:clamp(1.15rem,1rem + .7vw,1.55rem);color:var(--accent)}
+.chai-copy h3{font-family:var(--font-display);font-style:normal;font-weight:var(--disp-w);letter-spacing:0;line-height:1.1;font-size:clamp(1.9rem,1.4rem + 1.9vw,2.9rem)}
+.bar-title{font-family:var(--font-display);font-style:normal;font-weight:var(--disp-w);letter-spacing:.01em;line-height:1.05;font-size:clamp(1.9rem,1.5rem + 1.7vw,2.7rem)}
+.chit-script{font-family:var(--font-display);font-style:normal;font-weight:var(--disp-w);letter-spacing:.01em;line-height:1.05;font-size:2.3rem}
+.foot-script{font-family:var(--font-accent);font-style:italic;font-weight:500;letter-spacing:.01em;font-size:1.3rem}
+.tn-label{font-family:var(--font-accent);font-style:italic;font-weight:500;text-transform:none;letter-spacing:.01em;font-size:1.2rem;line-height:1.1}
+.script{font-family:var(--font-accent);font-style:italic;font-weight:500;letter-spacing:.02em;font-size:calc(var(--aw,260px)*.082*var(--acc-scale));line-height:1.15}
+html[data-font="c"] :is(.sec-script,.foot-script,.tn-label,.script){font-weight:400}
+
+/* logo z stays script */
+.wordmark .zz,.brand-numerals .z{font-family:var(--font-script)}
+
+/* Marcellus has no italic: keep the em word upright (colour carries the emphasis) rather than a faux slant */
+html[data-font="b"] :is(h1,h2,h3) em{font-style:normal}
+/* hero tagline sits over the haze: a touch larger/heavier for legibility */
+.script{font-size:calc(var(--aw,260px)*.092*var(--acc-scale));font-weight:600}
+html[data-font="c"] .script{font-weight:400}

@@ -1,0 +1,183 @@
+/* Flavours: "the bowl swap". Live pipe (sticky, right) + typographic list (left). Gold stays gold (--brand-accent-1);
+   --accent (site-wide) is set by flavours.js to the flavour colour after the first interaction. */
+@property --fl-glow{syntax:'<color>';inherits:true;initial-value:#D4AF6A}
+@property --fl-ink{syntax:'<color>';inherits:true;initial-value:#D4AF6A}
+
+/* --fl-bg: the Flavours background. The ritual's end fill reads it, so ritual -> Flavours has no colour band. */
+:root{--fl-bg:#1A151C}
+.flavours{--gold:var(--brand-accent-1);--hair:color-mix(in srgb,var(--brand-accent-1) 30%,transparent);
+  padding:0;display:block;align-items:initial;min-height:100vh;min-height:100svh;background:var(--fl-bg);transition:--fl-glow .35s ease,--fl-ink .35s ease}
+.flavours:before{display:none!important}
+.flavours .fl-inner{position:relative;z-index:1;max-width:none;min-height:100vh;min-height:100svh;display:block;padding:0 6vw 0 7vw;text-align:left;pointer-events:none}
+.fl-inner>*{pointer-events:auto}
+
+/* fixed pipe layer: backdrop (flat --fl-bg + soft glow) + the pipe world. flavours.js sets height, mask edges, opacity and the world transform from scroll. */
+.fl-fix{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;z-index:0;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;
+  --fe:1;--px:73.5vw;--py:40vh;--gk:.4;--ht:0px;--fd:0px;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - var(--fd)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--fd)),transparent);clip-path:inset(var(--ht) 0 0 0)}
+.fl-back{position:absolute;inset:0;background:var(--fl-bg)}
+.fl-back:before{content:"";position:absolute;inset:0;opacity:var(--fe);background:radial-gradient(ellipse calc(var(--gk)*1500px) calc(var(--gk)*1900px) at var(--px) var(--py),#33232f 0%,#26192a 38%,transparent 100%)}
+.fl-glow{position:absolute;inset:0;opacity:var(--fe);background:radial-gradient(ellipse calc(var(--gk)*1050px) calc(var(--gk)*1000px) at var(--px) calc(var(--py) - var(--gk)*110px),color-mix(in srgb,var(--fl-glow) 20%,transparent),transparent 72%),
+  radial-gradient(ellipse calc(var(--gk)*560px) calc(var(--gk)*560px) at var(--px) calc(var(--py) - var(--gk)*260px),color-mix(in srgb,var(--fl-glow) 16%,transparent),transparent 80%)}
+.fl-left{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;width:43vw;min-width:0;min-height:100vh;min-height:100svh;box-sizing:border-box;padding:clamp(64px,10vh,96px) 0 clamp(18px,3vh,34px)}
+.fl-left .kicker{margin-bottom:.4rem}
+.flavours h2{margin:0 0 clamp(.7rem,2vh,1.3rem);font-size:clamp(2rem,5.4vh,3.3rem);line-height:1.02}
+.flavours h2 em{color:var(--fl-ink);font-weight:500;transition:color .35s}
+
+/* family tabs */
+.fl-tabs{display:flex;flex-wrap:wrap;gap:0 1.1rem;margin:0 0 clamp(.2rem,1vh,.6rem)}
+.fl-tab{appearance:none;background:none;border:0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .1rem;box-sizing:border-box;font:500 .66rem var(--font-body);letter-spacing:.13em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;transition:color .25s,border-color .25s}
+.fl-tab:hover{color:var(--text)}
+.fl-tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--fl-ink)}
+.fl-tab i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:.6em;vertical-align:.08em;background:var(--c,var(--gold))}
+.fl-tab:focus-visible,.fl-row:focus-visible,.fl-chip:focus-visible,.fl-sw:focus-visible{outline:2px solid var(--fl-ink);outline-offset:3px;border-radius:2px}
+
+/* list */
+.fl-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.fl-list li{border-bottom:1px solid var(--hair)}
+.fl-row{appearance:none;background:none;border:0;width:100%;display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:0 .9rem;text-align:left;
+  padding:0 .2rem;height:clamp(46px,7.1vh,68px);cursor:pointer;color:var(--text);position:relative;transition:color .3s,padding-left .3s}
+.fl-row:before{content:"";position:absolute;left:0;top:50%;width:0;height:1px;background:var(--fl-ink);transition:width .3s}
+.fl-dot{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+/* fruit icon replaces the dot (about 2x): muted until the row is active / hovered / focused */
+.fl-dot.ic{width:24px;height:24px;border-radius:0;background:none;box-shadow:none;display:block}
+.fl-dot.ic img{display:block;width:24px;height:24px;opacity:.62;filter:saturate(.3) brightness(.95);transition:opacity .7s ease,filter .7s ease}
+.fl-row:is(:hover,:focus-visible,[aria-current="true"]) .fl-dot.ic img,.fl-chip[aria-current="true"] .fl-dot.ic img{opacity:1;filter:none}
+.fl-name{font-family:var(--font-display);font-weight:500;font-size:clamp(1.55rem,3.8vh,2.35rem);line-height:1;letter-spacing:.005em;transition:color .3s,transform .3s;transform-origin:left}
+.fl-badge{font:500 .58rem var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);padding:.3em .7em .28em;border:1px solid var(--hair);border-radius:999px}
+.fl-badge.pr{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+.fl-price{font-family:var(--font-display);font-weight:600;font-size:1.15rem;color:var(--text-muted);min-width:2.6ch;text-align:right;font-variant-numeric:lining-nums}
+.fl-row:hover .fl-name,.fl-row[aria-current="true"] .fl-name{color:var(--fl-ink)}
+.fl-row[aria-current="true"] .fl-name{transform:translateX(6px)}
+.fl-row[aria-current="true"]:before{width:6px}
+.fl-row[aria-current="true"] .fl-price{color:var(--text)}
+.fl-row[data-off]{opacity:.45}
+
+/* reading panel: note + meters */
+.fl-read{margin-top:clamp(.8rem,2.2vh,1.4rem);min-height:clamp(74px,12vh,104px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 2rem;align-items:start}
+.fl-note{margin:0;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(1.15rem,2.4vh,1.45rem);line-height:1.25;color:var(--text);max-width:34ch}
+.fl-meters{margin:0;display:grid;gap:.5rem}
+.fl-meters div{display:grid;grid-template-columns:5.6rem auto;align-items:center}
+.fl-meters dt{font:500 .6rem var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+.fl-meters dd{margin:0;display:flex;gap:5px}
+.fl-meters b{width:7px;height:7px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 65%,transparent);transition:background .35s,box-shadow .35s}
+.fl-meters b.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 6px color-mix(in srgb,var(--gold) 45%,transparent)}
+.fl-legal{margin:clamp(.7rem,1.8vh,1.2rem) 0 0;font-size:.7rem;letter-spacing:.06em;color:var(--text-muted);line-height:1.5}
+.fl-ind{opacity:.75}
+.fl-carousel{display:none}
+
+/* pipe world */
+.fl-pipe{position:absolute;inset:0;touch-action:pan-y;pointer-events:none;overflow:hidden}
+.fl-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.fl-world>*{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+/* toggles: under the pipe on desktop (inside the fixed layer), in a compact row under the carousel on phones / short screens (JS moves them into .fl-tog-slot) */
+.fl-toggles{position:absolute;left:var(--px);transform:translateX(-50%);bottom:clamp(14px,3.4vh,34px);display:flex;justify-content:center;gap:.8rem;z-index:3;pointer-events:none}
+.fl-toggles .fl-sw{pointer-events:auto}
+.fl-fix .fl-toggles{transition:opacity .3s ease,visibility 0s}
+.fl-fix:not([data-live]) .fl-toggles{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}   /* never visible-but-dead: hidden until the pipe has docked */
+.fl-fix:not([data-live]) .fl-toggles .fl-sw{pointer-events:none}
+.fl-tog-slot{display:none}
+.fl-tog-slot .fl-toggles{position:static;transform:none;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;pointer-events:auto;margin:.7rem 0 0}
+.fl-tog-slot .fl-toggles .fl-sw{pointer-events:auto}
+[data-slot] .fl-tog-slot{display:block}
+.fl-sw{white-space:nowrap;appearance:none;display:inline-flex;align-items:center;gap:.7em;min-height:44px;min-width:44px;padding:0 1.15em 0 .95em;font:500 .68rem var(--font-body);letter-spacing:.15em;text-transform:uppercase;color:var(--text);
+  background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--hair);border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .3s,color .3s,background .3s}
+.fl-sw:hover{border-color:var(--gold)}
+.fl-sw i{position:relative;width:22px;height:12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);transition:background .3s}
+.fl-sw i:after{content:"";position:absolute;top:1px;left:1px;width:8px;height:8px;border-radius:50%;background:var(--gold);transition:transform .3s}
+.fl-sw[aria-checked="true"]{border-color:var(--fl-ink);background:color-mix(in srgb,var(--fl-ink) 14%,var(--bg))}
+.fl-sw[aria-checked="true"] i{background:color-mix(in srgb,var(--gold) 30%,transparent)}
+.fl-sw[aria-checked="true"] i:after{transform:translateX(10px)}
+.fl-sw em{font-style:normal;color:var(--gold);letter-spacing:.08em;font-family:var(--font-display);font-weight:600;font-size:.95rem;text-transform:none}
+
+/* pipe parts: base arrangements (behind the vase), tray coals, ice tuck */
+.fl-world>.fl-arrlayer{overflow:visible}
+.fl-arr{position:absolute;will-change:transform,opacity;opacity:0}
+.fl-arr-i{filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+.fl-arr-sh{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,.3) 45%,transparent 72%);pointer-events:none}
+.fl-tray{position:absolute}
+.fl-coal{position:absolute;width:50px;height:38px;border-radius:7px;background:linear-gradient(145deg,#4a4642,#1c1a18 55%,#0e0d0c);box-shadow:inset 1px 1px 0 rgba(255,255,255,.14),inset -2px -3px 5px rgba(0,0,0,.6),0 4px 5px rgba(0,0,0,.55)}
+.fl-tint{mix-blend-mode:color;opacity:0;transition:opacity .35s;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.fl-garn{opacity:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));transform-origin:50% 85%}
+.fl-frost{overflow:hidden;opacity:0;transition:opacity .9s ease;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fl-frost .rime{position:absolute;inset:0;mix-blend-mode:screen}
+.fl-frost .cube{position:absolute;border-radius:16%;background:linear-gradient(135deg,rgba(235,248,255,.55),rgba(170,210,240,.16) 55%,rgba(255,255,255,.35));
+  border:1px solid rgba(235,248,255,.5);box-shadow:inset 0 0 12px rgba(255,255,255,.35),0 0 14px rgba(190,225,255,.25);opacity:0;transform:translateY(-70px) rotate(var(--r));transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.is-ice .fl-frost{opacity:.82}
+.is-ice .fl-frost .cube{opacity:.85;transform:translateY(0) rotate(var(--r))}
+.fl-frost .cube:nth-child(2){transition-delay:.08s}.fl-frost .cube:nth-child(3){transition-delay:.16s}.fl-frost .cube:nth-child(4){transition-delay:.24s}.fl-frost .cube:nth-child(5){transition-delay:.32s}
+.fl-smoke{pointer-events:none}
+/* phones: the frosted vase is only seen during the short pan, so make the ice unmistakable (cold wash, brighter rime, solid cubes) */
+@media (max-width:700px){
+  .fl-frost{background:linear-gradient(180deg,rgba(120,185,240,.30),rgba(150,205,250,.42) 60%,rgba(120,185,240,.30))}
+  .is-ice .fl-frost{opacity:1}
+  .fl-frost .rime{filter:brightness(1.5) contrast(1.2)}
+  .is-ice .fl-frost .cube{opacity:1;border-color:rgba(255,255,255,.85);box-shadow:inset 0 0 14px rgba(255,255,255,.55),0 0 18px rgba(190,225,255,.5)}
+}
+.fl-ember{background:radial-gradient(ellipse 50% 50% at 50% 56%,rgba(255,140,50,.42),rgba(232,116,44,.12) 55%,transparent 75%);mix-blend-mode:screen}
+
+/* compliance */
+.fl-venue{display:none;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:clamp(1.4rem,4vh,2.4rem) 0;max-width:34ch}
+.fl-venue p{margin:0;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.4vh,2.1rem);line-height:1.25}
+[data-mode="venue"] .fl-venue{display:block}
+[data-mode="venue"] :is(.fl-tabs,.fl-list,.fl-read,.fl-toggles,.fl-carousel,.fl-ind){display:none!important}
+[data-mode="menu"] :is(.fl-price,.fl-sw em){display:none}
+[data-mode="menu"] .fl-row{grid-template-columns:28px 1fr auto}
+
+.fl-glow,.fl-note,.fl-meters{transition:none}
+
+/* phones (stack): the fixed layer becomes a top band holding the cropped pipe; the text column starts below it */
+@media (max-width:700px){
+  .flavours .fl-inner{padding:0}
+  .fl-fix{z-index:5;}
+  .fl-back:before{background:radial-gradient(ellipse 90% 60% at 50% 22%,#33232f 0%,#26192a 45%,transparent 100%)}
+  .fl-glow{background:radial-gradient(ellipse 70% 40% at 50% 24%,color-mix(in srgb,var(--fl-glow) 22%,transparent),transparent 74%)}
+  .fl-pipe{pointer-events:none}
+  .fl-fix[data-live] .fl-pipe{pointer-events:auto}
+  .fl-left{width:auto;padding:calc(var(--fl-hc,42svh) + 54px) 0 28px;justify-content:flex-start}
+  .fl-left .kicker{padding:0 20px;margin:0;font-size:.7rem;justify-content:center}
+  .flavours h2{padding:0 20px;font-size:1.65rem;margin:.2rem 0 .5rem;text-align:center}
+  .fl-tabs{flex-wrap:nowrap;overflow-x:auto;gap:0 1.3rem;padding:0 20px;margin:0 0 .3rem;scrollbar-width:none}
+  .fl-tabs::-webkit-scrollbar,.fl-carousel::-webkit-scrollbar{display:none}
+  .fl-tab{white-space:nowrap;flex:none;font-size:.64rem}
+  .fl-list{display:none}
+  .fl-carousel{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem calc(50% - 74px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fl-chip{appearance:none;flex:none;width:148px;min-height:44px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.7rem .5rem .6rem;color:var(--text);background:color-mix(in srgb,var(--bg) 40%,transparent);
+    border:1px solid var(--hair);border-radius:3px;cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
+  .fl-chip .fl-name{font-size:1.3rem;transform:none!important;white-space:nowrap}
+  .fl-chip .meta{display:flex;align-items:center;gap:.5rem}
+  .fl-chip .fl-dot{width:7px;height:7px}
+  .fl-chip .fl-dot.ic{width:20px;height:20px}.fl-chip .fl-dot.ic img{width:20px;height:20px}
+  .fl-chip[aria-current="true"]{border-color:var(--fl-ink);background:color-mix(in srgb,var(--fl-ink) 12%,var(--bg))}
+  .fl-chip[aria-current="true"] .fl-name{color:var(--fl-ink)}
+  .fl-tog-slot{padding:0 20px}
+  .fl-sw{font-size:.6rem;padding:0 .85em 0 .75em;letter-spacing:.1em;gap:.5em}
+  .fl-sw i{width:18px;height:10px}.fl-sw i:after{width:6px;height:6px}.fl-sw[aria-checked="true"] i:after{transform:translateX(8px)}
+  .fl-read{grid-template-columns:1fr;margin:.7rem 20px 0;text-align:center;justify-items:center;min-height:128px;padding:.8rem 0 0;border-top:1px solid var(--hair)}
+  .fl-note{font-size:1.2rem}
+  .fl-meters{grid-auto-flow:column;gap:1.2rem;margin-top:.5rem}
+  .fl-meters div{grid-template-columns:auto;justify-items:center;gap:.4rem}
+  .fl-legal{padding:0 20px;text-align:center;margin-top:1rem}
+  .fl-venue{margin:1rem 20px 0;text-align:center;max-width:none}
+}
+/* tablets and landscape phones: side-by-side with a smaller pipe; the left column may scroll while the pipe stays put */
+@media (min-width:701px) and (max-width:1100px){
+  .flavours .fl-inner{padding:0 5vw 0 6vw}
+  .fl-left{width:46vw}
+  .fl-name{font-size:clamp(1.4rem,3.4vh,2rem)}
+  .fl-badge{font-size:.54rem;padding:.3em .55em .28em;letter-spacing:.14em}
+  .fl-row{gap:0 .6rem}
+  .fl-meters div{grid-template-columns:5rem auto}
+  .fl-read{grid-template-columns:1fr}
+}
+@media (max-height:560px) and (min-width:701px){
+  .fl-left{justify-content:flex-start;padding:70px 0 26px}
+  .flavours h2{font-size:1.9rem;margin-bottom:.5rem}
+  .fl-row{height:46px}
+  .fl-read{min-height:0}
+}
+
+/* reduced motion: instant swaps, no drift (JS also freezes the smoke) */
+html.rm .fl-dot.ic img,html.rm .flavours,html.rm .fl-tint,html.rm .fl-frost,html.rm .fl-frost .cube,html.rm .fl-row,html.rm .fl-name,html.rm .fl-chip,html.rm .flavours h2 em{transition:none!important}
+/* no-WebGL / static fallback: section shows plainly */
+html.rm,html.nogl{--fl-bg:#1A151C}

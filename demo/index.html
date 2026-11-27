@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F0D12">
+<title>555’z Cafe · Shisha Lounge — Demo (Charminar hero + the Ritual)</title>
+<meta name="description" content="555’z Cafe — a Shisha lounge with a taste of Hyderabad. One-page demo: Charminar hero, fly-through, the five-beat ritual, flavours.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- font preloads removed: Google serves per-UA unicode-range subsets, so a hard-coded gstatic URL never matched ("preloaded but not used") -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&text=z%E2%80%99&display=swap" rel="stylesheet">
+<script>
+/* font + vase switchers (?font=a|b|c, ?vase=<id>) - resolved before first paint */
+(function(){var d=document.documentElement,q=new URLSearchParams(location.search);
+var f=q.get('font');f=/^[abc]$/.test(f||'')?f:'a';d.dataset.font=f;
+var G={b:'Marcellus',c:'DM+Serif+Display:ital@0;1'};
+if(G[f]){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+G[f]+'&display=swap';document.head.appendChild(l);}
+var IDS=['original','amber','emerald','midnight','bidri'],DEFAULT_VASE='bidri',v=q.get('vase');
+v=IDS.indexOf(v)>-1?v:DEFAULT_VASE;window.__vase=v;
+window.__vasePath=function(rel){return v==='original'?'assets/'+rel:'assets/vase/'+v+'/'+rel};
+d.dataset.vase=v;})();
+</script>
+<link rel="stylesheet" href="../shared/tokens.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="main.js"><link rel="modulepreload" href="hero.js"><link rel="modulepreload" href="ritual.js"><link rel="modulepreload" href="env.js">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ritual.css">
+<link rel="stylesheet" href="flavours.css">
+<link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="type.css">
+<script type="module" src="menu.js"></script>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+</head>
+<body>
+
+<a class="skip" id="skip" href="#flavours">Skip the ritual</a>
+
+<header class="nav" id="nav">
+  <a class="nav-mark" href="#top" aria-label="555’z Cafe home"><span class="brand-numerals">555<span class="z">’z</span></span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#flavours" class="nl">Flavours</a>
+    <a href="#table" class="nl">The Nawab’s Table</a>
+    <a href="#lounge" class="nl">The Lounge</a>
+    <a href="#find" class="nl">Find us</a>
+    <a href="https://wa.me/440000000000" class="nav-book">Book</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+</header>
+
+<!-- mobile / landscape-phone menu (menu.js) -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <nav class="menu-in" aria-label="Menu">
+    <ul class="menu-list">
+      <li><a href="#flavours"><span class="mi">I</span>Flavours</a></li>
+      <li><a href="#table"><span class="mi">II</span>The Nawab’s Table</a></li>
+      <li><a href="#lounge"><span class="mi">III</span>The Lounge</a></li>
+      <li><a href="#find"><span class="mi">IV</span>Find us</a></li>
+    </ul>
+    <div class="menu-foot">
+      <a class="btn btn-gold menu-book" href="https://wa.me/440000000000">Book a table</a>
+      <p class="menu-18">Strictly 18+ &middot; Shisha contains tobacco and is harmful to health</p>
+    </div>
+  </nav>
+</div>
+
+<main id="top">
+<div class="wrap" id="ritual">
+  <!-- ONE pinned stage: the hero layer, then the ritual layer rising out of the same haze -->
+  <div class="stage" id="stage">
+    <div class="hero-pin" id="pin">
+      <div class="sky" id="sky" aria-hidden="true"></div>
+
+    <!-- the portal: Charminar frame + smoke, scales through on scroll -->
+    <div class="portal" id="portal">
+      <canvas class="gl" id="glh" aria-hidden="true"></canvas>
+      <div class="par" id="par">
+<svg class="frame" id="frame" xmlns="http://www.w3.org/2000/svg" viewBox="150 60 700 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Stylised line drawing of the Charminar monument, its central arch framing the logo">
+<defs>
+<linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--surface-2)"/><stop offset=".55" style="stop-color:var(--surface)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>
+<radialGradient id="hazeGrad" cx=".5" cy="1" r=".95"><stop offset="0" style="stop-color:var(--text);stop-opacity:.30"/><stop offset=".6" style="stop-color:var(--text-muted);stop-opacity:.12"/><stop offset="1" style="stop-color:var(--bg);stop-opacity:1"/></radialGradient>
+<linearGradient id="groundFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--accent);stop-opacity:1"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient>
+<radialGradient id="pearlGrad" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#efe3d2"/><stop offset=".45" stop-color="#d3b5ae"/><stop offset="1" stop-color="#5a4046"/></radialGradient>
+</defs>
+<g id="fills"><path class="body-fill" fill-rule="evenodd" d="M235,900 V298 H765 V900 Z M300,900 L300,720 A256.25,256.25 0 0 1 500,470 A256.25,256.25 0 0 1 700,720 L700,900 Z"/><path class="haze" d="M300,900 L300,720 A256.25,256.25 0 0 1 500,470 A256.25,256.25 0 0 1 700,720 L700,900 Z"/><path class="solid" d="M215,900 L220,215 L250,215 L255,900 Z"/><path class="solid" d="M745,900 L750,215 L780,215 L785,900 Z"/></g>
+<g id="L-back">
+<path class="ln" d="M235,298 L765,298"/>
+<path class="ln thin" d="M243,306 L757,306"/>
+<path class="ln thin" d="M243,322 L757,322"/>
+<path class="ln faint" d="M255,306 L255,322"/>
+<path class="ln faint" d="M265,306 L265,322"/>
+<path class="ln faint" d="M275,306 L275,322"/>
+<path class="ln faint" d="M285,306 L285,322"/>
+<path class="ln faint" d="M295,306 L295,322"/>
+<path class="ln faint" d="M305,306 L305,322"/>
+<path class="ln faint" d="M315,306 L315,322"/>
+<path class="ln faint" d="M325,306 L325,322"/>
+<path class="ln faint" d="M335,306 L335,322"/>
+<path class="ln faint" d="M345,306 L345,322"/>
+<path class="ln faint" d="M355,306 L355,322"/>
+<path class="ln faint" d="M365,306 L365,322"/>
+<path class="ln faint" d="M375,306 L375,322"/>
+<path class="ln faint" d="M385,306 L385,322"/>
+<path class="ln faint" d="M395,306 L395,322"/>
+<path class="ln faint" d="M405,306 L405,322"/>
+<path class="ln faint" d="M415,306 L415,322"/>
+<path class="ln faint" d="M425,306 L425,322"/>
+<path class="ln faint" d="M435,306 L435,322"/>
+<path class="ln faint" d="M445,306 L445,322"/>
+<path class="ln faint" d="M455,306 L455,322"/>
+<path class="ln faint" d="M465,306 L465,322"/>
+<path class="ln faint" d="M475,306 L475,322"/>
+<path class="ln faint" d="M485,306 L485,322"/>
+<path class="ln faint" d="M495,306 L495,322"/>
+<path class="ln faint" d="M505,306 L505,322"/>
+<path class="ln faint" d="M515,306 L515,322"/>
+<path class="ln faint" d="M525,306 L525,322"/>
+<path class="ln faint" d="M535,306 L535,322"/>
+<path class="ln faint" d="M545,306 L545,322"/>
+<path class="ln faint" d="M555,306 L555,322"/>
+<path class="ln faint" d="M565,306 L565,322"/>
+<path class="ln faint" d="M575,306 L575,322"/>
+<path class="ln faint" d="M585,306 L585,322"/>
+<path class="ln faint" d="M595,306 L595,322"/>
+<path class="ln faint" d="M605,306 L605,322"/>
+<path class="ln faint" d="M615,306 L615,322"/>
+<path class="ln faint" d="M625,306 L625,322"/>
+<path class="ln faint" d="M635,306 L635,322"/>
+<path class="ln faint" d="M645,306 L645,322"/>
+<path class="ln faint" d="M655,306 L655,322"/>
+<path class="ln faint" d="M665,306 L665,322"/>
+<path class="ln faint" d="M675,306 L675,322"/>
+<path class="ln faint" d="M685,306 L685,322"/>
+<path class="ln faint" d="M695,306 L695,322"/>
+<path class="ln faint" d="M705,306 L705,322"/>
+<path class="ln faint" d="M715,306 L715,322"/>
+<path class="ln faint" d="M725,306 L725,322"/>
+<path class="ln faint" d="M735,306 L735,322"/>
+<path class="ln faint" d="M745,306 L745,322"/>
+<path class="ln thin" d="M260,298 L265,284 L270,298"/>
+<path class="ln thin" d="M307,298 L312,284 L317,298"/>
+<path class="ln thin" d="M354,298 L359,284 L364,298"/>
+<path class="ln thin" d="M401,298 L406,284 L411,298"/>
+<path class="ln thin" d="M448,298 L453,284 L458,298"/>
+<path class="ln thin" d="M495,298 L500,284 L505,298"/>
+<path class="ln thin" d="M542,298 L547,284 L552,298"/>
+<path class="ln thin" d="M589,298 L594,284 L599,298"/>
+<path class="ln thin" d="M636,298 L641,284 L646,298"/>
+<path class="ln thin" d="M683,298 L688,284 L693,298"/>
+<path class="ln thin" d="M730,298 L735,284 L740,298"/>
+<path class="ln thin" d="M262,322 L262,416 M738,322 L738,416"/>
+<path class="ln thin" d="M273.44444444444446,416 L273.44444444444446,388 A33.63,33.63 0 0 1 288.44444444444446,360 A33.63,33.63 0 0 1 303.44444444444446,388 L303.44444444444446,416"/>
+<path class="ln faint" d="M314.9,416 L314.9,322"/>
+<path class="ln thin" d="M326.3333333333333,416 L326.3333333333333,388 A33.63,33.63 0 0 1 341.3333333333333,360 A33.63,33.63 0 0 1 356.3333333333333,388 L356.3333333333333,416"/>
+<path class="ln faint" d="M367.8,416 L367.8,322"/>
+<path class="ln thin" d="M379.22222222222223,416 L379.22222222222223,388 A33.63,33.63 0 0 1 394.22222222222223,360 A33.63,33.63 0 0 1 409.22222222222223,388 L409.22222222222223,416"/>
+<path class="ln faint" d="M420.7,416 L420.7,322"/>
+<path class="ln thin" d="M432.1111111111111,416 L432.1111111111111,388 A33.63,33.63 0 0 1 447.1111111111111,360 A33.63,33.63 0 0 1 462.1111111111111,388 L462.1111111111111,416"/>
+<path class="ln faint" d="M473.6,416 L473.6,322"/>
+<path class="ln thin" d="M485,416 L485,388 A33.63,33.63 0 0 1 500,360 A33.63,33.63 0 0 1 515,388 L515,416"/>
+<path class="ln faint" d="M526.4,416 L526.4,322"/>
+<path class="ln thin" d="M537.8888888888889,416 L537.8888888888889,388 A33.63,33.63 0 0 1 552.8888888888889,360 A33.63,33.63 0 0 1 567.8888888888889,388 L567.8888888888889,416"/>
+<path class="ln faint" d="M579.3,416 L579.3,322"/>
+<path class="ln thin" d="M590.7777777777778,416 L590.7777777777778,388 A33.63,33.63 0 0 1 605.7777777777778,360 A33.63,33.63 0 0 1 620.7777777777778,388 L620.7777777777778,416"/>
+<path class="ln faint" d="M632.2,416 L632.2,322"/>
+<path class="ln thin" d="M643.6666666666666,416 L643.6666666666666,388 A33.63,33.63 0 0 1 658.6666666666666,360 A33.63,33.63 0 0 1 673.6666666666666,388 L673.6666666666666,416"/>
+<path class="ln faint" d="M685.1,416 L685.1,322"/>
+<path class="ln thin" d="M696.5555555555555,416 L696.5555555555555,388 A33.63,33.63 0 0 1 711.5555555555555,360 A33.63,33.63 0 0 1 726.5555555555555,388 L726.5555555555555,416"/>
+<path class="ln faint" d="M738.0,416 L738.0,322"/>
+<path class="ln" d="M250,416 L750,416"/>
+</g>
+<g id="L-body">
+<path class="ln" d="M250,424 L750,424"/>
+<path class="ln" d="M270,900 L270,424"/>
+<path class="ln" d="M730,900 L730,424"/>
+<path class="ln thin" d="M286,900 L286,720 A267.38,267.38 0 0 1 500,458 A267.38,267.38 0 0 1 714,720 L714,900"/>
+<path class="ln" d="M300,900 L300,720 A256.25,256.25 0 0 1 500,470 A256.25,256.25 0 0 1 700,720 L700,900"/>
+<path class="ln thin" d="M300,900 L700,900"/>
+<path class="ln thin" d="M283,452 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+<path class="ln faint" d="M288.5,452 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"/>
+<path class="ln thin" d="M699,452 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+<path class="ln faint" d="M704.5,452 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"/>
+<path class="ln thin" d="M261,900 L261,740 A136.67,136.67 0 0 1 273,684 A136.67,136.67 0 0 1 285,740 L285,900"/>
+<path class="ln faint" d="M267,900 L267,748 A78,78 0 0 1 273,718 A78,78 0 0 1 279,748 L279,900"/>
+<path class="ln thin" d="M264,580 L264,560 A15.39,15.39 0 0 1 273,546 A15.39,15.39 0 0 1 282,560 L282,580"/>
+<path class="ln thin" d="M264,500 L264,480 A15.39,15.39 0 0 1 273,466 A15.39,15.39 0 0 1 282,480 L282,500"/>
+<path class="ln thin" d="M715,900 L715,740 A136.67,136.67 0 0 1 727,684 A136.67,136.67 0 0 1 739,740 L739,900"/>
+<path class="ln faint" d="M721,900 L721,748 A78,78 0 0 1 727,718 A78,78 0 0 1 733,748 L733,900"/>
+<path class="ln thin" d="M718,580 L718,560 A15.39,15.39 0 0 1 727,546 A15.39,15.39 0 0 1 736,560 L736,580"/>
+<path class="ln thin" d="M718,500 L718,480 A15.39,15.39 0 0 1 727,466 A15.39,15.39 0 0 1 736,480 L736,500"/>
+<path class="ln ground" style="stroke:url(#groundFade)" d="M60,900 L940,900"/>
+<path class="ln thin ground" style="stroke:url(#groundFade)" d="M110,907 L890,907"/>
+<path class="ln thin" d="M500,908 L507,920 L500,932 L493,920 Z"/>
+</g>
+<g id="L-inner">
+<path class="ln faint" d="M318,900 L318,720 A231.32,231.32 0 0 1 500,494 A231.32,231.32 0 0 1 682,720 L682,900"/>
+</g>
+<g id="L-minL">
+<path class="ln" d="M215,900 L220,215"/>
+<path class="ln" d="M255,900 L250,215"/>
+<path class="ln faint" d="M235,900 L235,215"/>
+<path class="ln thin" d="M207,900 L207,886 L215,878"/>
+<path class="ln thin" d="M263,900 L263,886 L255,878"/>
+<path class="ln thin" d="M214.02189781021897,760 L255.97810218978103,760"/>
+<path class="ln thin" d="M214.82481751824818,650 L255.17518248175182,650"/>
+<path class="ln" d="M202,700 L268,700"/>
+<path class="ln thin" d="M202,700 Q204,713 216.45985401459853,718"/>
+<path class="ln thin" d="M268,700 Q266,713 253.54014598540147,718"/>
+<path class="ln thin" d="M203,687 L267,687"/>
+<path class="ln thin" d="M202,700 L202,687 M268,700 L268,687"/>
+<path class="ln faint" d="M206.00,700 L206.00,687"/>
+<path class="ln faint" d="M215.67,700 L215.67,687"/>
+<path class="ln faint" d="M225.33,700 L225.33,687"/>
+<path class="ln faint" d="M235.00,700 L235.00,687"/>
+<path class="ln faint" d="M244.67,700 L244.67,687"/>
+<path class="ln faint" d="M254.33,700 L254.33,687"/>
+<path class="ln faint" d="M264.00,700 L264.00,687"/>
+<path class="ln" d="M204,560 L266,560"/>
+<path class="ln thin" d="M204,560 Q206,573 217.4817518248175,578"/>
+<path class="ln thin" d="M266,560 Q264,573 252.5182481751825,578"/>
+<path class="ln thin" d="M205,547 L265,547"/>
+<path class="ln thin" d="M204,560 L204,547 M266,560 L266,547"/>
+<path class="ln faint" d="M208.00,560 L208.00,547"/>
+<path class="ln faint" d="M217.00,560 L217.00,547"/>
+<path class="ln faint" d="M226.00,560 L226.00,547"/>
+<path class="ln faint" d="M235.00,560 L235.00,547"/>
+<path class="ln faint" d="M244.00,560 L244.00,547"/>
+<path class="ln faint" d="M253.00,560 L253.00,547"/>
+<path class="ln faint" d="M262.00,560 L262.00,547"/>
+<path class="ln" d="M206,420 L264,420"/>
+<path class="ln thin" d="M206,420 Q208,433 218.50364963503648,438"/>
+<path class="ln thin" d="M264,420 Q262,433 251.49635036496352,438"/>
+<path class="ln thin" d="M207,407 L263,407"/>
+<path class="ln thin" d="M206,420 L206,407 M264,420 L264,407"/>
+<path class="ln faint" d="M210.00,420 L210.00,407"/>
+<path class="ln faint" d="M218.33,420 L218.33,407"/>
+<path class="ln faint" d="M226.67,420 L226.67,407"/>
+<path class="ln faint" d="M235.00,420 L235.00,407"/>
+<path class="ln faint" d="M243.33,420 L243.33,407"/>
+<path class="ln faint" d="M251.67,420 L251.67,407"/>
+<path class="ln faint" d="M260.00,420 L260.00,407"/>
+<path class="ln" d="M208,305 L262,305"/>
+<path class="ln thin" d="M208,305 Q210,318 219.34306569343065,323"/>
+<path class="ln thin" d="M262,305 Q260,318 250.65693430656935,323"/>
+<path class="ln thin" d="M209,292 L261,292"/>
+<path class="ln thin" d="M208,305 L208,292 M262,305 L262,292"/>
+<path class="ln faint" d="M212.00,305 L212.00,292"/>
+<path class="ln faint" d="M219.67,305 L219.67,292"/>
+<path class="ln faint" d="M227.33,305 L227.33,292"/>
+<path class="ln faint" d="M235.00,305 L235.00,292"/>
+<path class="ln faint" d="M242.67,305 L242.67,292"/>
+<path class="ln faint" d="M250.33,305 L250.33,292"/>
+<path class="ln faint" d="M258.00,305 L258.00,292"/>
+<path class="ln" d="M216,215 L254,215"/>
+<path class="ln" d="M220,215 L220,196 M250,215 L250,196"/>
+<path class="ln thin" d="M217,196 L253,196"/>
+<path class="ln" d="M221,196 C205,182 213,154 235,130 C257,154 265,182 249,196"/>
+<path class="ln thin" d="M235,130 L235,108"/>
+<path class="ln " d="M231.5,104 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"/>
+</g>
+<g id="L-minR">
+<path class="ln" d="M745,900 L750,215"/>
+<path class="ln" d="M785,900 L780,215"/>
+<path class="ln faint" d="M765,900 L765,215"/>
+<path class="ln thin" d="M737,900 L737,886 L745,878"/>
+<path class="ln thin" d="M793,900 L793,886 L785,878"/>
+<path class="ln thin" d="M744.021897810219,760 L785.978102189781,760"/>
+<path class="ln thin" d="M744.8248175182482,650 L785.1751824817518,650"/>
+<path class="ln" d="M732,700 L798,700"/>
+<path class="ln thin" d="M732,700 Q734,713 746.4598540145986,718"/>
+<path class="ln thin" d="M798,700 Q796,713 783.5401459854014,718"/>
+<path class="ln thin" d="M733,687 L797,687"/>
+<path class="ln thin" d="M732,700 L732,687 M798,700 L798,687"/>
+<path class="ln faint" d="M736.00,700 L736.00,687"/>
+<path class="ln faint" d="M745.67,700 L745.67,687"/>
+<path class="ln faint" d="M755.33,700 L755.33,687"/>
+<path class="ln faint" d="M765.00,700 L765.00,687"/>
+<path class="ln faint" d="M774.67,700 L774.67,687"/>
+<path class="ln faint" d="M784.33,700 L784.33,687"/>
+<path class="ln faint" d="M794.00,700 L794.00,687"/>
+<path class="ln" d="M734,560 L796,560"/>
+<path class="ln thin" d="M734,560 Q736,573 747.4817518248175,578"/>
+<path class="ln thin" d="M796,560 Q794,573 782.5182481751825,578"/>
+<path class="ln thin" d="M735,547 L795,547"/>
+<path class="ln thin" d="M734,560 L734,547 M796,560 L796,547"/>
+<path class="ln faint" d="M738.00,560 L738.00,547"/>
+<path class="ln faint" d="M747.00,560 L747.00,547"/>
+<path class="ln faint" d="M756.00,560 L756.00,547"/>
+<path class="ln faint" d="M765.00,560 L765.00,547"/>
+<path class="ln faint" d="M774.00,560 L774.00,547"/>
+<path class="ln faint" d="M783.00,560 L783.00,547"/>
+<path class="ln faint" d="M792.00,560 L792.00,547"/>
+<path class="ln" d="M736,420 L794,420"/>
+<path class="ln thin" d="M736,420 Q738,433 748.5036496350365,438"/>
+<path class="ln thin" d="M794,420 Q792,433 781.4963503649635,438"/>
+<path class="ln thin" d="M737,407 L793,407"/>
+<path class="ln thin" d="M736,420 L736,407 M794,420 L794,407"/>
+<path class="ln faint" d="M740.00,420 L740.00,407"/>
+<path class="ln faint" d="M748.33,420 L748.33,407"/>
+<path class="ln faint" d="M756.67,420 L756.67,407"/>
+<path class="ln faint" d="M765.00,420 L765.00,407"/>
+<path class="ln faint" d="M773.33,420 L773.33,407"/>
+<path class="ln faint" d="M781.67,420 L781.67,407"/>
+<path class="ln faint" d="M790.00,420 L790.00,407"/>
+<path class="ln" d="M738,305 L792,305"/>
+<path class="ln thin" d="M738,305 Q740,318 749.3430656934306,323"/>
+<path class="ln thin" d="M792,305 Q790,318 780.6569343065694,323"/>
+<path class="ln thin" d="M739,292 L791,292"/>
+<path class="ln thin" d="M738,305 L738,292 M792,305 L792,292"/>
+<path class="ln faint" d="M742.00,305 L742.00,292"/>
+<path class="ln faint" d="M749.67,305 L749.67,292"/>
+<path class="ln faint" d="M757.33,305 L757.33,292"/>
+<path class="ln faint" d="M765.00,305 L765.00,292"/>
+<path class="ln faint" d="M772.67,305 L772.67,292"/>
+<path class="ln faint" d="M780.33,305 L780.33,292"/>
+<path class="ln faint" d="M788.00,305 L788.00,292"/>
+<path class="ln" d="M746,215 L784,215"/>
+<path class="ln" d="M750,215 L750,196 M780,215 L780,196"/>
+<path class="ln thin" d="M747,196 L783,196"/>
+<path class="ln" d="M751,196 C735,182 743,154 765,130 C787,154 795,182 779,196"/>
+<path class="ln thin" d="M765,130 L765,108"/>
+<path class="ln " d="M761.5,104 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"/>
+</g>
+<g id="gPearl"><circle cx="110" cy="920" r="1.7" class="pearl" opacity="0.11"/><circle cx="125" cy="920" r="2.6" class="pearl big" opacity="0.14"/><circle cx="140" cy="920" r="1.7" class="pearl" opacity="0.17"/><circle cx="155" cy="920" r="1.7" class="pearl" opacity="0.20"/><circle cx="170" cy="920" r="1.7" class="pearl" opacity="0.23"/><circle cx="185" cy="920" r="1.7" class="pearl" opacity="0.26"/><circle cx="200" cy="920" r="2.6" class="pearl big" opacity="0.28"/><circle cx="215" cy="920" r="1.7" class="pearl" opacity="0.31"/><circle cx="230" cy="920" r="1.7" class="pearl" opacity="0.34"/><circle cx="245" cy="920" r="1.7" class="pearl" opacity="0.37"/><circle cx="260" cy="920" r="1.7" class="pearl" opacity="0.40"/><circle cx="275" cy="920" r="2.6" class="pearl big" opacity="0.42"/><circle cx="290" cy="920" r="1.7" class="pearl" opacity="0.45"/><circle cx="305" cy="920" r="1.7" class="pearl" opacity="0.48"/><circle cx="320" cy="920" r="1.7" class="pearl" opacity="0.51"/><circle cx="335" cy="920" r="1.7" class="pearl" opacity="0.54"/><circle cx="350" cy="920" r="2.6" class="pearl big" opacity="0.57"/><circle cx="365" cy="920" r="1.7" class="pearl" opacity="0.59"/><circle cx="380" cy="920" r="1.7" class="pearl" opacity="0.62"/><circle cx="395" cy="920" r="1.7" class="pearl" opacity="0.65"/><circle cx="410" cy="920" r="1.7" class="pearl" opacity="0.68"/><circle cx="425" cy="920" r="2.6" class="pearl big" opacity="0.71"/><circle cx="440" cy="920" r="1.7" class="pearl" opacity="0.74"/><circle cx="455" cy="920" r="1.7" class="pearl" opacity="0.77"/><circle cx="470" cy="920" r="1.7" class="pearl" opacity="0.79"/><circle cx="485" cy="920" r="1.7" class="pearl" opacity="0.82"/><circle cx="500" cy="920" r="4.4" class="pearl big" opacity="0.85"/><circle cx="515" cy="920" r="1.7" class="pearl" opacity="0.82"/><circle cx="530" cy="920" r="1.7" class="pearl" opacity="0.79"/><circle cx="545" cy="920" r="1.7" class="pearl" opacity="0.77"/><circle cx="560" cy="920" r="1.7" class="pearl" opacity="0.74"/><circle cx="575" cy="920" r="2.6" class="pearl big" opacity="0.71"/><circle cx="590" cy="920" r="1.7" class="pearl" opacity="0.68"/><circle cx="605" cy="920" r="1.7" class="pearl" opacity="0.65"/><circle cx="620" cy="920" r="1.7" class="pearl" opacity="0.62"/><circle cx="635" cy="920" r="1.7" class="pearl" opacity="0.59"/><circle cx="650" cy="920" r="2.6" class="pearl big" opacity="0.57"/><circle cx="665" cy="920" r="1.7" class="pearl" opacity="0.54"/><circle cx="680" cy="920" r="1.7" class="pearl" opacity="0.51"/><circle cx="695" cy="920" r="1.7" class="pearl" opacity="0.48"/><circle cx="710" cy="920" r="1.7" class="pearl" opacity="0.45"/><circle cx="725" cy="920" r="2.6" class="pearl big" opacity="0.42"/><circle cx="740" cy="920" r="1.7" class="pearl" opacity="0.40"/><circle cx="755" cy="920" r="1.7" class="pearl" opacity="0.37"/><circle cx="770" cy="920" r="1.7" class="pearl" opacity="0.34"/><circle cx="785" cy="920" r="1.7" class="pearl" opacity="0.31"/><circle cx="800" cy="920" r="2.6" class="pearl big" opacity="0.28"/><circle cx="815" cy="920" r="1.7" class="pearl" opacity="0.26"/><circle cx="830" cy="920" r="1.7" class="pearl" opacity="0.23"/><circle cx="845" cy="920" r="1.7" class="pearl" opacity="0.20"/><circle cx="860" cy="920" r="1.7" class="pearl" opacity="0.17"/><circle cx="875" cy="920" r="2.6" class="pearl big" opacity="0.14"/><circle cx="890" cy="920" r="1.7" class="pearl" opacity="0.11"/><circle cx="268.0" cy="430.0" r="3.6" class="pearl big"/><circle cx="279.9" cy="432.8" r="3.6" class="pearl big"/><circle cx="291.8" cy="435.4" r="3.6" class="pearl big"/><circle cx="303.7" cy="438.0" r="3.6" class="pearl big"/><circle cx="315.6" cy="440.3" r="3.6" class="pearl big"/><circle cx="327.5" cy="442.5" r="3.6" class="pearl big"/><circle cx="339.4" cy="444.6" r="3.6" class="pearl big"/><circle cx="351.3" cy="446.5" r="3.6" class="pearl big"/><circle cx="363.2" cy="448.3" r="3.6" class="pearl big"/><circle cx="375.1" cy="449.9" r="3.6" class="pearl big"/><circle cx="387.0" cy="451.4" r="3.6" class="pearl big"/><circle cx="398.9" cy="452.7" r="3.6" class="pearl big"/><circle cx="410.8" cy="453.9" r="3.6" class="pearl big"/><circle cx="422.7" cy="454.9" r="3.6" class="pearl big"/><circle cx="434.6" cy="455.8" r="3.6" class="pearl big"/><circle cx="446.5" cy="456.5" r="3.6" class="pearl big"/><circle cx="458.4" cy="457.1" r="3.6" class="pearl big"/><circle cx="470.3" cy="457.5" r="3.6" class="pearl big"/><circle cx="482.2" cy="457.8" r="3.6" class="pearl big"/><circle cx="494.1" cy="458.0" r="3.6" class="pearl big"/><circle cx="505.9" cy="458.0" r="3.6" class="pearl big"/><circle cx="517.8" cy="457.8" r="3.6" class="pearl big"/><circle cx="529.7" cy="457.5" r="3.6" class="pearl big"/><circle cx="541.6" cy="457.1" r="3.6" class="pearl big"/><circle cx="553.5" cy="456.5" r="3.6" class="pearl big"/><circle cx="565.4" cy="455.8" r="3.6" class="pearl big"/><circle cx="577.3" cy="454.9" r="3.6" class="pearl big"/><circle cx="589.2" cy="453.9" r="3.6" class="pearl big"/><circle cx="601.1" cy="452.7" r="3.6" class="pearl big"/><circle cx="613.0" cy="451.4" r="3.6" class="pearl big"/><circle cx="624.9" cy="449.9" r="3.6" class="pearl big"/><circle cx="636.8" cy="448.3" r="3.6" class="pearl big"/><circle cx="648.7" cy="446.5" r="3.6" class="pearl big"/><circle cx="660.6" cy="444.6" r="3.6" class="pearl big"/><circle cx="672.5" cy="442.5" r="3.6" class="pearl big"/><circle cx="684.4" cy="440.3" r="3.6" class="pearl big"/><circle cx="696.3" cy="438.0" r="3.6" class="pearl big"/><circle cx="708.2" cy="435.4" r="3.6" class="pearl big"/><circle cx="720.1" cy="432.8" r="3.6" class="pearl big"/><circle cx="732.0" cy="430.0" r="3.6" class="pearl big"/><circle cx="500" cy="458.0" r="3.4" class="pearl big"/><circle cx="500" cy="466.4" r="3.4" class="pearl big"/><circle cx="500" cy="474.8" r="3.4" class="pearl big"/><circle cx="500" cy="483.2" r="3.4" class="pearl big"/><circle cx="500" cy="491.6" r="3.4" class="pearl big"/><circle cx="500" cy="500.0" r="3.4" class="pearl big"/><circle cx="500" cy="508.4" r="5.4" class="pearl big"/></g>
+</svg>
+      </div>
+    </div>
+
+
+    <!-- front copy -->
+    <div class="copy" id="copy">
+      <div class="lockup" id="lockup">
+        <h1 class="wordmark" id="wordmark" elementtiming="hero-wordmark">555<span class="ap">’</span><span class="zz">z</span><span class="sr"> Cafe</span></h1>
+        <p class="sub" id="sub">Cafe <i>·</i> Shisha Lounge</p>
+        <p class="script" id="script">Taste of Hyderabad</p>
+      </div>
+      <div class="ui" id="ui">
+        <p class="pill"><span class="dot" aria-hidden="true">●</span> Open now · coals lit</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="https://wa.me/440000000000">Book a table</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="rit" id="rit" aria-label="The Ritual">
+      <canvas id="glr" aria-hidden="true"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="rit-copy" id="copy2">
+        <div class="beat" data-i="0"><p class="kicker">I · Stand</p><p class="line">Every evening starts empty.</p></div>
+        <div class="beat" data-i="1"><p class="kicker">II · Pack</p><p class="line">Packed by hand, never by accident.</p></div>
+        <div class="beat" data-i="2"><p class="kicker">III · Seal</p><p class="line">Sealed, then pierced with purpose.</p></div>
+        <div class="beat" data-i="3"><p class="kicker">IV · Light</p><p class="line">Lit the way it has always been.</p></div>
+        <div class="beat" data-i="4"><p class="kicker">V · Breathe</p><p class="line">And the evening begins.</p></div>
+      </div>
+      <nav class="rail" id="rail" aria-label="Ritual progress">
+        <span class="rail-line"><i id="railFill"></i></span>
+        <span class="dot" data-i="0"><b>I</b></span><span class="dot" data-i="1"><b>II</b></span><span class="dot" data-i="2"><b>III</b></span><span class="dot" data-i="3"><b>IV</b></span><span class="dot" data-i="4"><b>V</b></span>
+      </nav>
+    </div>
+  </div>
+  <div class="track" id="track"></div>
+
+  <!-- Reduced-motion / no-WebGL fallback: static assembled pipe + stacked beat cards -->
+  <section class="static" id="static" aria-label="The Ritual">
+    <figure class="static-pipe"><img loading="lazy" decoding="async" src="assets/assembled.webp" alt="A brass and ruby shisha pipe, fully assembled" width="1024" height="1986"></figure><script>(function(){var im=document.currentScript.previousElementSibling.querySelector('img');if(!im||!window.__vasePath||window.__vase==='original')return;im.addEventListener('error',function f(){im.removeEventListener('error',f);im.src='assets/assembled.webp'});im.src=window.__vasePath('assembled.webp')})()</script>
+    <div class="cards">
+      <article class="card"><p class="kicker">I · Stand</p><p class="line">Every evening starts empty.</p></article>
+      <article class="card"><p class="kicker">II · Pack</p><p class="line">Packed by hand, never by accident.</p></article>
+      <article class="card"><p class="kicker">III · Seal</p><p class="line">Sealed, then pierced with purpose.</p></article>
+      <article class="card"><p class="kicker">IV · Light</p><p class="line">Lit the way it has always been.</p></article>
+      <article class="card"><p class="kicker">V · Breathe</p><p class="line">And the evening begins.</p></article>
+    </div>
+  </section>
+
+  <!-- @flavours:start (owned by flavours agent) -->
+  <section class="flavours" id="flavours" aria-labelledby="fl-h">
+    <!-- fixed pipe layer: one pipe continuously on screen from the ritual's dock into this section (flavours.js drives it from scroll) -->
+    <div class="fl-fix" id="fl-fix">
+      <div class="fl-back" aria-hidden="true"><i class="fl-glow"></i></div>
+      <div class="fl-pipe" id="fl-pipe">
+        <div class="fl-world" id="fl-world" aria-hidden="true"></div>
+      </div>
+      <div class="fl-toggles" id="fl-toggles"></div>
+    </div>
+    <div class="fl-inner" id="fl-inner" data-mode="full">
+      <div class="fl-left">
+        <p class="kicker" id="fl-kicker">Flavours</p>
+        <h2 id="fl-h">The house blends,<br><em>five families.</em></h2>
+        <div class="fl-tabs" id="fl-tabs" role="tablist" aria-label="Flavour families"></div>
+        <ul class="fl-list" id="fl-list" aria-label="Flavours"></ul>
+        <div class="fl-carousel" id="fl-carousel" aria-label="Flavours"></div>
+        <div class="fl-tog-slot" id="fl-tog-slot"></div>
+        <div class="fl-read" id="fl-read">
+          <p class="fl-note" id="fl-note"></p>
+          <dl class="fl-meters" id="fl-meters"></dl>
+        </div>
+        <div class="fl-venue" id="fl-venue" hidden>
+          <p>Shisha is served in our outdoor area. Ask your host for tonight&rsquo;s flavours.</p>
+        </div>
+        <p class="fl-legal" id="fl-legal">18+ only. Shisha contains tobacco and is harmful to health.<span class="fl-ind"> Tasting notes are indicative.</span></p>
+      </div>
+      <p class="sr" id="fl-live" aria-live="polite"></p>
+    </div>
+  </section>
+  <!-- @flavours:end -->
+</div>
+<!-- @sections:start (owned by sections agent: everything between these markers) -->
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="pearlG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff8e8"/><stop offset=".55" stop-color="#d9cdb4"/><stop offset="1" stop-color="#8d8068"/></radialGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d79a"/><stop offset="1" stop-color="#b98a3e"/></linearGradient>
+    <clipPath id="archClip" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .2 .3 .09 .5 0C.7 .09 1 .2 1 .4V1Z"/></clipPath>
+    <symbol id="s-pearls" viewBox="0 0 240 12">
+      <line x1="2" y1="6" x2="238" y2="6" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/>
+      <g fill="url(#pearlG)"><circle cx="12" cy="6" r="2.4"/><circle cx="36" cy="6" r="3"/><circle cx="60" cy="6" r="3.6"/><circle cx="84" cy="6" r="4.2"/><circle cx="108" cy="6" r="4.8"/><circle cx="132" cy="6" r="4.8"/><circle cx="156" cy="6" r="4.2"/><circle cx="180" cy="6" r="3.6"/><circle cx="204" cy="6" r="3"/><circle cx="228" cy="6" r="2.4"/></g>
+    </symbol>
+    <symbol id="s-khatam" viewBox="-20 -20 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><rect x="-10" y="-10" width="20" height="20"/><rect x="-10" y="-10" width="20" height="20" transform="rotate(45)"/><circle r="3.4"/><circle r="15" stroke-opacity=".45" stroke-width=".8"/></g>
+    </symbol>
+    <symbol id="s-vine" viewBox="0 0 320 26">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path id="vineHalf" d="M146 13C132 13 126 4 110 4C98 4 96 13 84 13C72 13 68 6 58 7C48 8 46 15 36 14C26 13 20 9 6 11"/>
+        <path d="M110 4C108 -1 113 -2 116 1M84 13C82 19 87 21 90 18M58 7C56 2 61 1 64 4M36 14C34 20 39 22 42 19"/>
+        <use href="#vineHalf" transform="translate(320 0) scale(-1 1)"/>
+        <path d="M110 4C108 -1 113 -2 116 1M84 13C82 19 87 21 90 18M58 7C56 2 61 1 64 4M36 14C34 20 39 22 42 19" transform="translate(320 0) scale(-1 1)"/>
+        <rect x="153.5" y="6.5" width="13" height="13" transform="rotate(45 160 13)"/><circle cx="160" cy="13" r="2.2" fill="currentColor"/>
+      </g>
+    </symbol>
+    <symbol id="s-corner" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 2H40M2 2V40"/><path d="M9 9C24 9 32 16 32 26C32 33 25 35 23 30C21 25 26 22 30 25"/><path d="M9 9C9 24 16 32 26 32"/><circle cx="2" cy="2" r="1.6" fill="currentColor"/>
+      </g>
+    </symbol>
+    <symbol id="s-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 8h4l1.6-2.4h6.8L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- =============================================================== 1 · THE NAWAB'S TABLE -->
+<section class="sec sec-table" id="table" aria-labelledby="table-h">
+  <div class="sec-in">
+    <header class="sec-head" data-rv>
+      <p class="kicker">Deccan Bawarchi</p>
+      <h2 id="table-h">The Nawab’s <em>Table</em></h2>
+      <p class="sec-script">Nawabi flavours · Deccani soul</p>
+      <p class="sec-lede">A little of Hyderabad on every table: something to sip, something to share, and chai poured the way the Irani cafés do it.</p>
+    </header>
+
+    <div class="block" data-rv>
+      <div class="block-head"><h3>Pairings</h3><span class="tbc">Sample · to confirm</span></div>
+      <ul class="pairs">
+        <li class="pair">
+          <svg class="art" viewBox="0 0 200 200" role="img" aria-label="Line drawing of a tall mocktail glass with mint and a citrus wheel">
+            <g class="ln">
+              <path d="M64 70 L73 168 Q100 176 127 168 L136 70"/><ellipse cx="100" cy="70" rx="36" ry="6"/>
+              <path d="M69 98 Q100 106 131 98" class="t"/><path d="M71 122 L129 122" class="t"/>
+              <path d="M110 34 L100 150 M116 36 L106 150"/><path d="M110 34 Q112 28 119 30 L116 36"/>
+              <circle cx="132" cy="68" r="15"/><circle cx="132" cy="68" r="10" class="t"/><path d="M132 58V78M122 68H142M125 61L139 75M139 61L125 75" class="t"/>
+              <path d="M80 62C74 50 82 40 92 42C90 52 88 58 80 62ZM88 58C86 46 94 38 104 38" /><path d="M80 62C85 54 88 48 92 42" class="t"/>
+              <rect x="80" y="130" width="15" height="15" rx="3" class="t"/><rect x="100" y="140" width="14" height="14" rx="3" class="t" transform="rotate(12 107 147)"/><rect x="86" y="106" width="13" height="13" rx="3" class="t" transform="rotate(-10 92 112)"/>
+              <circle cx="108" cy="112" r="2.2" class="t"/><circle cx="116" cy="124" r="1.6" class="t"/><circle cx="104" cy="96" r="1.6" class="t"/>
+            </g>
+          </svg>
+          <p class="pair-fam">Fruit &amp; berry blends</p>
+          <dl class="pair-rows">
+            <div><dt>Sip</dt><dd>Strawberry mocktail<span>over crushed ice</span></dd></div>
+            <div><dt>Plate</dt><dd>Chicken 65<span>crisp, curry-leaf and chilli</span></dd></div>
+          </dl>
+        </li>
+        <li class="pair">
+          <svg class="art" viewBox="0 0 200 200" role="img" aria-label="Line drawing of a sealed clay biryani handi with steam">
+            <g class="ln">
+              <path d="M70 90C38 98 36 154 64 168L136 168C164 154 162 98 130 90Z"/><ellipse cx="100" cy="90" rx="32" ry="7"/>
+              <path d="M72 86C80 62 120 62 128 86"/><circle cx="100" cy="58" r="5"/><path d="M66 98Q100 108 134 98" class="t"/>
+              <path d="M46 122C30 122 30 144 48 144M154 122C170 122 170 144 152 144"/>
+              <path d="M64 168Q100 180 136 168"/>
+              <path d="M52 140Q100 154 148 140" class="t"/><path d="M58 128Q100 140 142 128" class="t"/>
+              <path d="M80 120l5 6-5 6-5-6zM100 124l5 6-5 6-5-6zM120 120l5 6-5 6-5-6z" class="t"/>
+              <path d="M84 48C78 40 90 34 84 26M104 44C98 36 110 30 104 22M124 48C118 40 130 34 124 26" class="t"/>
+            </g>
+          </svg>
+          <p class="pair-fam">Cool &amp; frozen blends</p>
+          <dl class="pair-rows">
+            <div><dt>Sip</dt><dd>Mint &amp; lime cooler<span>sharp, green, very cold</span></dd></div>
+            <div><dt>Plate</dt><dd>Hyderabadi dum biryani<span>sealed in the handi, with mirchi ka salan</span></dd></div>
+          </dl>
+        </li>
+        <li class="pair">
+          <svg class="art" viewBox="0 0 200 200" role="img" aria-label="Line drawing of an Osmania biscuit with sugar crystals">
+            <g class="ln">
+              <ellipse cx="100" cy="124" rx="64" ry="22"/><path d="M36 124V108C36 94 64 84 100 84C136 84 164 94 164 108V124"/>
+              <ellipse cx="100" cy="108" rx="64" ry="22" class="t"/>
+              <path d="M52 100Q100 118 148 100" class="t"/>
+              <circle cx="70" cy="104" r="1.4"/><circle cx="88" cy="112" r="1.4"/><circle cx="108" cy="102" r="1.4"/><circle cx="126" cy="112" r="1.4"/><circle cx="140" cy="102" r="1.4"/><circle cx="98" cy="94" r="1.4"/><circle cx="116" cy="118" r="1.4"/><circle cx="78" cy="118" r="1.4"/>
+              <path d="M46 150Q100 168 154 150" class="t"/><path d="M58 158Q100 172 142 158" class="t"/>
+              <path d="M150 70l4 7 7 4-7 4-4 7-4-7-7-4 7-4z" class="t"/>
+            </g>
+          </svg>
+          <p class="pair-fam">Sweet &amp; spiced blends</p>
+          <dl class="pair-rows">
+            <div><dt>Sip</dt><dd>Ginger chai<span>hot, milky, a little fire</span></dd></div>
+            <div><dt>Plate</dt><dd>Double ka meetha<span>saffron bread pudding</span></dd></div>
+          </dl>
+        </li>
+      </ul>
+      <p class="note">Pairings are suggestions from the kitchen. Dishes and availability to be confirmed.</p>
+    </div>
+
+    <div class="chai" data-rv>
+      <div class="chai-art">
+        <svg viewBox="0 0 320 260" role="img" aria-label="Line drawing of an Irani chai glass on a saucer, with an Osmania biscuit beside it">
+          <g class="ln">
+            <ellipse cx="150" cy="206" rx="104" ry="17"/><ellipse cx="150" cy="204" rx="66" ry="8" class="t"/>
+            <path d="M104 78L116 198Q150 208 184 198L196 78"/><ellipse cx="150" cy="78" rx="46" ry="7"/>
+            <path d="M110 108Q150 118 190 108" /><path d="M113 124Q150 133 187 124" class="t"/>
+            <path d="M122 160L127 186M150 164V190M178 160L173 186" class="t"/><path d="M118 196Q150 206 182 196" class="t"/>
+            <path d="M126 58C116 46 136 40 126 26M150 54C140 42 160 36 150 22M174 58C164 46 184 40 174 26" class="t"/>
+            <ellipse cx="262" cy="214" rx="36" ry="10"/><path d="M226 214V204C226 196 244 190 262 190C280 190 298 196 298 204V214"/><ellipse cx="262" cy="204" rx="36" ry="10" class="t"/>
+            <circle cx="250" cy="203" r="1.2"/><circle cx="264" cy="207" r="1.2"/><circle cx="276" cy="201" r="1.2"/><circle cx="258" cy="198" r="1.2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="chai-copy">
+        <div class="block-head"><span class="tbc">Sample · to confirm</span></div>
+        <p class="kicker">The Irani café way</p>
+        <h3>Irani chai <span class="amp">&amp;</span> Osmania biscuit</h3>
+        <p>Slow-simmered, milky and sweetly strong, poured into a glass and set on a saucer. Beside it, the Osmania biscuit: crumbly, salt-and-sugar, made for dunking.</p>
+        <ul class="chai-notes"><li>Brewed to order</li><li>Served in a glass</li><li>Dunk, don’t rush</li></ul>
+        <p class="price">£<span>—</span> <small>price to be confirmed</small></p>
+      </div>
+    </div>
+
+    <div class="block" data-rv>
+      <div class="block-head"><h3>The Bar-card</h3><span class="tbc">Sample · to confirm</span></div>
+      <div class="barcard">
+        <svg class="corner c1" aria-hidden="true"><use href="#s-corner"/></svg><svg class="corner c2" aria-hidden="true"><use href="#s-corner"/></svg><svg class="corner c3" aria-hidden="true"><use href="#s-corner"/></svg><svg class="corner c4" aria-hidden="true"><use href="#s-corner"/></svg>
+        <p class="bar-title">Drinks</p>
+        <svg class="pearls" aria-hidden="true"><use href="#s-pearls"/></svg>
+        <div class="bar-cols">
+          <div class="bar-col">
+            <section>
+              <h4><span>Mocktails</span><i>£ —</i></h4>
+              <ul><li>Classic Mojito†</li><li>Strawberry†</li><li>Passion Fruit†</li><li>Piña Colada†</li><li>Pink Lemonade†</li></ul>
+            </section>
+            <section class="soft">
+              <h4><span>Soft drinks</span><i>£ —</i></h4>
+              <ul><li>Coke</li><li>Diet Coke</li><li>Sprite</li><li>Fanta</li><li>Ribena</li><li>Orange†</li><li>Cranberry†</li><li>Boost</li><li>Red Bull</li><li>Water, small†</li><li>Water, large†</li></ul>
+            </section>
+          </div>
+          <div class="bar-mid" aria-hidden="true"><svg><use href="#s-khatam"/></svg></div>
+          <div class="bar-col">
+            <section>
+              <h4><span>Hot drinks</span><i>£ —</i></h4>
+              <ul><li>Espresso</li><li>Americano</li><li>Latte</li><li>Cappuccino</li><li>Ginger Tea†</li><li>Fresh Mint Tea†</li><li>English Breakfast†</li><li>Black Tea†</li><li>Green Tea†</li><li>Moroccan Tea†</li><li>Pot of Tea†</li></ul>
+            </section>
+          </div>
+        </div>
+        <p class="bar-foot">† Name cut off on our source menu photo; spelling and prices to be confirmed. Irani chai is served from the house kettle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== 2 · TEHZEEB -->
+<section class="sec sec-tehzeeb" id="tehzeeb" aria-labelledby="teh-h">
+  <svg class="teh-jaali" aria-hidden="true" focusable="false"><defs><pattern id="jaaliP" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M36 0L72 36L36 72L0 36Z"/><path d="M36 14L58 36L36 58L14 36Z" stroke-opacity=".6"/></g><use href="#s-khatam" x="22" y="22" width="28" height="28"/><use href="#s-khatam" x="-6" y="-6" width="12" height="12" opacity=".6"/><use href="#s-khatam" x="66" y="-6" width="12" height="12" opacity=".6"/><use href="#s-khatam" x="-6" y="66" width="12" height="12" opacity=".6"/><use href="#s-khatam" x="66" y="66" width="12" height="12" opacity=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#jaaliP)"/></svg>
+  <svg class="sec-vine" aria-hidden="true"><use href="#s-vine"/></svg>
+  <div class="sec-in teh-grid">
+    <header class="sec-head teh-head" data-rv>
+      <p class="kicker">House courtesies</p>
+      <h2 id="teh-h">Tehzeeb</h2>
+      <p class="sec-script">five ways we look after you</p>
+      <p class="sec-lede">Tehzeeb is an Urdu word for grace and good manners &mdash; and a Hyderabadi way of life. Here is how we keep the evening easy for everyone, you included.</p>
+      <span class="tbc">Sample · to confirm</span>
+    </header>
+    <ol class="courtesies">
+      <li data-rv class="is-on"><span class="num">1</span><div><h3>Eighteen and over, with ID</h3><p>Our door and our shisha are for guests aged 18 and over. We’ll ask for photo ID, and we ask everyone, so please don’t take it personally. It’s the law, and it keeps the room right.</p></div></li>
+      <li data-rv><span class="num">2</span><div><h3>Shisha lives in the open air</h3><p>Shisha is served only in our outdoor, open-air area, as the Health Act 2006 requires. Indoors, you’ll find the room smoke-free and the kettle on.</p></div></li>
+      <li data-rv><span class="num">3</span><div><h3>Plain words about health</h3><p>Shisha contains tobacco and is harmful to health. We would rather tell you straight than bury it in small print. If you’re unsure, ask your host.</p></div></li>
+      <li data-rv><span class="num">4</span><div><h3>Book, and be kind to the table</h3><p>Message us on WhatsApp to hold a table, and let us know if plans change so someone else can have your seat. We may release a table if you’re running well behind. Exact timings to be confirmed.</p></div></li>
+      <li data-rv><span class="num">5</span><div><h3>Our neighbours, too</h3><p>People live close by. Please keep voices low when you arrive and leave, and take the late-evening quiet seriously. Good neighbours are how we keep the doors open.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============================================================== 3 · THE LOUNGE -->
+<section class="sec sec-lounge" id="lounge" aria-labelledby="lounge-h">
+  <div class="sec-in">
+    <header class="sec-head" data-rv>
+      <p class="kicker">Inside &amp; out</p>
+      <h2 id="lounge-h">The <em>Lounge</em></h2>
+      <p class="sec-lede">Real photographs of our space will be framed here, each in its own carved arch. Until the shoot, the frames wait.</p>
+    </header>
+    <ul class="arches" aria-label="Venue gallery placeholders">
+      <li class="arch a1" data-rv><div class="arch-box"><div class="arch-pic" role="img" aria-label="Placeholder: venue photo coming soon"><span class="arch-cap"><svg aria-hidden="true"><use href="#s-cam"/></svg>Venue photo — coming soon</span></div><svg class="arch-edge" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 149V60C1 30 30 13 50 1C70 13 99 30 99 60V149Z"/><path d="M5 149V61C5 34 32 18 50 7C68 18 95 34 95 61V149" class="in"/></svg></div><p>Front of house</p></li>
+      <li class="arch a2" data-rv><div class="arch-box"><div class="arch-pic" role="img" aria-label="Placeholder: venue photo coming soon"><span class="arch-cap"><svg aria-hidden="true"><use href="#s-cam"/></svg>Venue photo — coming soon</span></div><svg class="arch-edge" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 149V60C1 30 30 13 50 1C70 13 99 30 99 60V149Z"/><path d="M5 149V61C5 34 32 18 50 7C68 18 95 34 95 61V149" class="in"/></svg></div><p>The open-air area</p></li>
+      <li class="arch a3" data-rv><div class="arch-box"><div class="arch-pic" role="img" aria-label="Placeholder: venue photo coming soon"><span class="arch-cap"><svg aria-hidden="true"><use href="#s-cam"/></svg>Venue photo — coming soon</span></div><svg class="arch-edge" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 149V60C1 30 30 13 50 1C70 13 99 30 99 60V149Z"/><path d="M5 149V61C5 34 32 18 50 7C68 18 95 34 95 61V149" class="in"/></svg></div><p>The counter</p></li>
+      <li class="arch a4" data-rv><div class="arch-box"><div class="arch-pic" role="img" aria-label="Placeholder: venue photo coming soon"><span class="arch-cap"><svg aria-hidden="true"><use href="#s-cam"/></svg>Venue photo — coming soon</span></div><svg class="arch-edge" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 149V60C1 30 30 13 50 1C70 13 99 30 99 60V149Z"/><path d="M5 149V61C5 34 32 18 50 7C68 18 95 34 95 61V149" class="in"/></svg></div><p>Seating</p></li>
+      <li class="arch a5" data-rv><div class="arch-box"><div class="arch-pic" role="img" aria-label="Placeholder: venue photo coming soon"><span class="arch-cap"><svg aria-hidden="true"><use href="#s-cam"/></svg>Venue photo — coming soon</span></div><svg class="arch-edge" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d="M1 149V60C1 30 30 13 50 1C70 13 99 30 99 60V149Z"/><path d="M5 149V61C5 34 32 18 50 7C68 18 95 34 95 61V149" class="in"/></svg></div><p>Evenings</p></li>
+    </ul>
+
+    <div class="block events" data-rv>
+      <div class="block-head"><h3>On at 555’z</h3><span class="tbc">Sample · to confirm</span></div>
+      <ul class="event-list" id="eventList" aria-live="off"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== 4 · WORD OF MOUTH -->
+<section class="sec sec-reviews" id="reviews" aria-labelledby="rev-h">
+  <div class="sec-in">
+    <header class="sec-head center" data-rv>
+      <p class="kicker">Guest words</p>
+      <h2 id="rev-h">Word of <em>mouth</em></h2>
+    </header>
+    <div class="rating" data-rv>
+      <svg class="rating-ring" aria-hidden="true"><use href="#s-khatam"/></svg>
+      <p class="rating-num"><span aria-hidden="true">★</span> <b data-v="rating">—.—</b> <small>on Google</small></p>
+      <p class="rating-sub">Google reviews will appear here</p>
+      <span class="tbc">Sample · to confirm</span>
+    </div>
+    <ul class="quotes">
+      <li class="quote" data-rv><svg class="corner c1" aria-hidden="true"><use href="#s-corner"/></svg><svg class="corner c4" aria-hidden="true"><use href="#s-corner"/></svg><span class="qmark" aria-hidden="true">“</span><p class="q-text">Google reviews will appear here.</p><p class="stars" aria-hidden="true">☆☆☆☆☆</p><p class="q-by">Guest name · date</p></li>
+      <li class="quote" data-rv><svg class="corner c1" aria-hidden="true"><use href="#s-corner"/></svg><svg class="corner c4" aria-hidden="true"><use href="#s-corner"/></svg><span class="qmark" aria-hidden="true">“</span><p class="q-text">Your guests’ own words, quoted exactly as written.</p><p class="stars" aria-hidden="true">☆☆☆☆☆</p><p class="q-by">Guest name · date</p></li>
+      <li class="quote" data-rv><svg class="corner c1" aria-hidden="true"><use href="#s-corner"/></svg><svg class="corner c4" aria-hidden="true"><use href="#s-corner"/></svg><span class="qmark" aria-hidden="true">“</span><p class="q-text">Placeholder card. Nothing here is a real review.</p><p class="stars" aria-hidden="true">☆☆☆☆☆</p><p class="q-by">Guest name · date</p></li>
+    </ul>
+    <p class="center-cta" data-rv><a class="btn btn-ghost" href="#" data-v-href="googleUrl">Read &amp; leave a review on Google</a></p>
+  </div>
+</section>
+
+<!-- =============================================================== 5 · FIND US + THE CHIT -->
+<section class="sec sec-find" id="find" aria-labelledby="find-h">
+  <div class="sec-in">
+    <header class="sec-head" data-rv>
+      <p class="kicker">Come by</p>
+      <h2 id="find-h">Find <em>us</em></h2>
+      <p class="sec-lede">Walk-ins are welcome. For a Friday or Saturday, send us a line first and we’ll keep a table warm.</p>
+      <span class="tbc">Sample · to confirm</span>
+    </header>
+    <div class="find-grid">
+      <div class="find-left" data-rv>
+        <figure class="dusk">
+          <svg viewBox="0 0 640 420" role="img" aria-label="Stylised dusk map with a brass pin marking the cafe. Placeholder, not to scale.">
+            <defs>
+              <linearGradient id="duskG" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#241a38"/><stop offset=".55" stop-color="#3a2040"/><stop offset="1" stop-color="#5a2a3e"/></linearGradient>
+              <radialGradient id="pinGlow"><stop offset="0" stop-color="#E8742C" stop-opacity=".55"/><stop offset="1" stop-color="#E8742C" stop-opacity="0"/></radialGradient>
+              <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d79a"/><stop offset=".5" stop-color="#c79a4a"/><stop offset="1" stop-color="#8c6422"/></linearGradient>
+            </defs>
+            <rect width="640" height="420" fill="url(#duskG)"/>
+            <path d="M-10 310C120 270 200 330 330 290S540 250 650 290" fill="none" stroke="#4b5a86" stroke-opacity=".55" stroke-width="26"/>
+            <path d="M-10 310C120 270 200 330 330 290S540 250 650 290" fill="none" stroke="#9fb0d8" stroke-opacity=".25" stroke-width="2" stroke-dasharray="3 9"/>
+            <g fill="#0f0d12" fill-opacity=".38">
+              <rect x="24" y="30" width="110" height="70" rx="3"/><rect x="152" y="30" width="86" height="70" rx="3"/><rect x="256" y="24" width="70" height="76" rx="3"/>
+              <rect x="24" y="118" width="62" height="62" rx="3"/><rect x="104" y="118" width="134" height="62" rx="3"/><rect x="256" y="118" width="70" height="62" rx="3"/>
+              <rect x="420" y="30" width="96" height="70" rx="3"/><rect x="534" y="30" width="86" height="70" rx="3"/><rect x="420" y="118" width="60" height="62" rx="3"/>
+              <rect x="498" y="118" width="122" height="62" rx="3"/><rect x="24" y="196" width="96" height="50" rx="3"/><rect x="138" y="196" width="100" height="50" rx="3"/>
+              <rect x="256" y="196" width="70" height="50" rx="3"/><rect x="420" y="196" width="200" height="40" rx="3"/>
+              <rect x="30" y="344" width="150" height="56" rx="3"/><rect x="200" y="350" width="120" height="50" rx="3"/><rect x="440" y="334" width="170" height="66" rx="3"/>
+            </g>
+            <circle cx="382" cy="146" r="40" fill="#1d3a2e" fill-opacity=".55"/>
+            <g fill="#a9c9a0" fill-opacity=".45"><circle cx="366" cy="134" r="4"/><circle cx="392" cy="128" r="3.4"/><circle cx="378" cy="160" r="4.4"/><circle cx="400" cy="152" r="3"/><circle cx="362" cy="152" r="3"/></g>
+            <g fill="none" stroke="#D4AF6A" stroke-linecap="round">
+              <path d="M0 108H640M0 188H640M0 252H640" stroke-opacity=".34" stroke-width="3"/>
+              <path d="M146 0V420M246 0V250M334 0V260M408 0V420M528 0V260" stroke-opacity=".3" stroke-width="2.4"/>
+              <path d="M0 60H640M0 150H420M0 224H640M80 0V250M470 0V250" stroke-opacity=".14" stroke-width="1.2"/>
+              <path d="M-20 380C100 350 260 372 380 350S590 330 660 346" stroke-opacity=".3" stroke-width="3"/>
+              <path d="M334 260L408 420" stroke-opacity=".22" stroke-width="2"/>
+            </g>
+            <g fill="#ffd89a" fill-opacity=".8"><circle cx="60" cy="56" r="1.6"/><circle cx="196" cy="64" r="1.6"/><circle cx="296" cy="44" r="1.6"/><circle cx="170" cy="150" r="1.6"/><circle cx="450" cy="60" r="1.6"/><circle cx="574" cy="70" r="1.6"/><circle cx="540" cy="146" r="1.6"/><circle cx="70" cy="216" r="1.6"/><circle cx="188" cy="218" r="1.6"/><circle cx="500" cy="216" r="1.6"/><circle cx="90" cy="366" r="1.6"/><circle cx="520" cy="362" r="1.6"/></g>
+            <g transform="translate(560 64)" color="#D4AF6A" opacity=".8"><use href="#s-khatam" x="-18" y="-18" width="36" height="36"/><text y="-24" text-anchor="middle" font-size="10" fill="#D4AF6A" font-family="Jost,sans-serif" letter-spacing="2">N</text></g>
+            <circle cx="296" cy="188" r="64" fill="url(#pinGlow)"/>
+            <circle class="ping" cx="296" cy="188" r="16" fill="none" stroke="#E8742C" stroke-opacity=".6" stroke-width="1.4"/>
+            <ellipse cx="296" cy="190" rx="9" ry="3.4" fill="#000" fill-opacity=".45"/>
+            <path d="M296 188C282 168 276 160 276 148A20 20 0 1 1 316 148C316 160 310 168 296 188Z" fill="url(#brassG)" stroke="#3a2608" stroke-width="1"/>
+            <circle cx="296" cy="148" r="8" fill="#241a38" stroke="#f0d79a" stroke-width="1.2"/>
+            <text x="296" y="152" text-anchor="middle" font-size="10" fill="#f0d79a" font-family="Cormorant Garamond,serif" font-weight="700">5</text>
+            <g font-family="Jost,sans-serif" font-size="10" letter-spacing="2" fill="#B7A994" fill-opacity=".85"><text x="30" y="20">[STREET NAME]</text><text x="436" y="404">[LANDMARK]</text></g>
+          </svg>
+          <figcaption>Stylised map, not to scale.</figcaption>
+        </figure>
+
+        <div class="find-info">
+          <p class="open-badge" data-open-badge><span class="dot" aria-hidden="true">●</span> <span data-open-text>Open now · coals lit</span></p>
+          <div class="info-row"><h3>Address</h3><address data-v="address">[Address line 1]<br>[Town]<br>[Postcode]</address></div>
+          <div class="info-row"><h3>Hours</h3><div><ul class="hours" id="hoursList"><li><span>Mon–Sun</span><span>17:00 – 01:00</span></li></ul><p class="hours-note" data-v="hoursNote">Mon–Sun 17:00–01:00 (TBC)</p></div></div>
+          <div class="info-row"><h3>Say hello</h3><p><a href="#" data-v="phone" data-v-href="tel">[Phone]</a><br><a href="https://wa.me/440000000000" data-wa>WhatsApp us</a></p></div>
+          <p class="map-cta"><a class="btn btn-ghost" href="https://maps.google.com/?q=[Address]" data-v-href="mapsUrl" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        </div>
+      </div>
+
+      <div class="find-right" data-rv>
+        <form class="chit" id="chit" novalidate aria-labelledby="chit-h" onsubmit="return false">
+          <div class="chit-paper">
+            <header class="chit-head">
+              <h3 class="chit-script" id="chit-h">The Chit</h3>
+              <p class="chit-sub">555’z Cafe · table slip · No. 0555</p>
+            </header>
+            <p class="chit-intro">Jot down what you fancy and we’ll take it from here.</p>
+            <div class="chit-fields">
+              <label class="f f-name"><span>Name</span><input id="chitName" type="text" autocomplete="given-name" placeholder="Your name" maxlength="40"></label>
+              <label class="f f-party"><span>Party</span><select id="chitParty"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11+</option></select></label>
+              <label class="f f-date"><span>Date</span><input id="chitDate" type="date"></label>
+              <label class="f f-time"><span>Time</span><input id="chitTime" type="time" step="900"></label>
+            </div>
+            <div class="chit-pick" id="chitPick" hidden>
+              <p class="pick-line"><span class="pick-k">Pipe</span><span class="swatch" id="chitSwatch" aria-hidden="true"></span><b id="chitFlavour"></b></p>
+              <p class="pick-line" id="chitExtrasLine" hidden><span class="pick-k">Extras</span><b id="chitExtras"></b></p>
+            </div>
+            <p class="chit-rule" aria-hidden="true"></p>
+            <p class="chit-fine">Enquiry only. We’ll confirm by message. 18+ with ID.</p>
+            <a class="btn chit-send" id="chitSend" href="https://wa.me/440000000000" target="_blank" rel="noopener">Send on WhatsApp</a>
+          </div>
+        </form>
+        <p class="chit-aside" id="chitAside" hidden>Your flavour and extras from the section above are copied onto the slip automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- @sections:end -->
+</main>
+
+<!-- @footer:start -->
+<footer class="site-foot" id="footer">
+  <svg class="foot-arcade" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><defs><pattern id="arcadeP" width="56" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V16C0 8 14 4 28 0C42 4 56 8 56 16V30" fill="none" stroke="#D4AF6A" stroke-opacity=".5" stroke-width="1"/><path d="M6 30V17C6 11 16 8 28 5C40 8 50 11 50 17V30" fill="none" stroke="#D4AF6A" stroke-opacity=".22" stroke-width=".8"/></pattern></defs><rect width="100%" height="100%" fill="url(#arcadeP)"/></svg>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <p class="foot-mark"><span class="brand-numerals">555<span class="z">’z</span></span></p>
+      <p class="foot-tag">Cafe · Shisha Lounge</p>
+      <p class="foot-script">Taste of Hyderabad</p>
+    </div>
+    <div class="foot-col"><h3>Find us</h3><address data-v="address">[Address line 1]<br>[Town]<br>[Postcode]</address><p><a href="#" data-v="phone" data-v-href="tel">[Phone]</a></p></div>
+    <div class="foot-col"><h3>Hours</h3><p data-v="hoursNote">Mon–Sun 17:00–01:00 (TBC)</p><p class="open-badge sm" data-open-badge><span class="dot" aria-hidden="true">●</span> <span data-open-text>Open now · coals lit</span></p></div>
+    <div class="foot-col"><h3>Follow</h3><ul class="socials" id="socials"><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Facebook</a></li><li><a href="#">Google</a></li></ul></div>
+  </div>
+  <div class="tonight" id="tonight">
+    <p class="tn-line"><span class="tn-label">Tonight</span><span class="tn-text" id="tonightText">Doors 17:00 · coals lit until 01:00</span><span class="fives" aria-hidden="true"><i>5</i><i>5</i><i>5</i></span></p>
+    <p class="egg" id="egg" hidden>5:55 — the hour of the three fives. Pull up a chair; we’re glad you’re here.</p>
+  </div>
+  <p class="foot-legal">18+ · Shisha contains tobacco and is harmful to health</p>
+  <p class="foot-demo">Demo — content to be confirmed</p>
+</footer>
+<!-- @footer:end -->
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+<script type="module" src="flavours.js"></script>
+<script type="module" src="sections.js"></script>
+</body>
+</html>

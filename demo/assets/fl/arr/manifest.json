@@ -1,0 +1,508 @@
+{
+ "ready": [
+  "apple",
+  "berries",
+  "blackcurrant",
+  "blueberry",
+  "cherry",
+  "grapes",
+  "kiwi",
+  "mint",
+  "peach",
+  "pomegranate",
+  "raspberry",
+  "strawberry",
+  "coconut",
+  "guava",
+  "lemon",
+  "lime",
+  "lychee",
+  "mango",
+  "melon",
+  "orange",
+  "paan",
+  "rose",
+  "sweets",
+  "watermelon"
+ ],
+ "apple": {
+  "L": {
+   "file": "apple-L.webp",
+   "w": 418,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "apple-R.webp",
+   "w": 440,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "berries": {
+  "L": {
+   "file": "berries-L.webp",
+   "w": 318,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "berries-R.webp",
+   "w": 320,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "blackcurrant": {
+  "L": {
+   "file": "blackcurrant-L.webp",
+   "w": 417,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "blackcurrant-R.webp",
+   "w": 411,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "blueberry": {
+  "L": {
+   "file": "blueberry-L.webp",
+   "w": 357,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "blueberry-R.webp",
+   "w": 361,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "cherry": {
+  "L": {
+   "file": "cherry-L.webp",
+   "w": 322,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "cherry-R.webp",
+   "w": 352,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "grapes": {
+  "L": {
+   "file": "grapes-L.webp",
+   "w": 388,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "grapes-R.webp",
+   "w": 416,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "kiwi": {
+  "L": {
+   "file": "kiwi-L.webp",
+   "w": 372,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "kiwi-R.webp",
+   "w": 390,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "mint": {
+  "L": {
+   "file": "mint-L.webp",
+   "w": 470,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "mint-R.webp",
+   "w": 438,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "peach": {
+  "L": {
+   "file": "peach-L.webp",
+   "w": 332,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "peach-R.webp",
+   "w": 354,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "pomegranate": {
+  "L": {
+   "file": "pomegranate-L.webp",
+   "w": 384,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "pomegranate-R.webp",
+   "w": 417,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "raspberry": {
+  "L": {
+   "file": "raspberry-L.webp",
+   "w": 382,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "raspberry-R.webp",
+   "w": 380,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "strawberry": {
+  "L": {
+   "file": "strawberry-L.webp",
+   "w": 354,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "strawberry-R.webp",
+   "w": 394,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "coconut": {
+  "L": {
+   "file": "coconut-L.webp",
+   "w": 277,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "coconut-R.webp",
+   "w": 324,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "guava": {
+  "L": {
+   "file": "guava-L.webp",
+   "w": 385,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "guava-R.webp",
+   "w": 397,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "lemon": {
+  "L": {
+   "file": "lemon-L.webp",
+   "w": 354,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "lemon-R.webp",
+   "w": 330,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "lime": {
+  "L": {
+   "file": "lime-L.webp",
+   "w": 389,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "lime-R.webp",
+   "w": 401,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "lychee": {
+  "L": {
+   "file": "lychee-L.webp",
+   "w": 345,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "lychee-R.webp",
+   "w": 349,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "mango": {
+  "L": {
+   "file": "mango-L.webp",
+   "w": 412,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "mango-R.webp",
+   "w": 434,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "melon": {
+  "L": {
+   "file": "melon-L.webp",
+   "w": 402,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "melon-R.webp",
+   "w": 381,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "orange": {
+  "L": {
+   "file": "orange-L.webp",
+   "w": 393,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "orange-R.webp",
+   "w": 420,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "paan": {
+  "L": {
+   "file": "paan-L.webp",
+   "w": 326,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "paan-R.webp",
+   "w": 359,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "rose": {
+  "L": {
+   "file": "rose-L.webp",
+   "w": 466,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "rose-R.webp",
+   "w": 448,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "sweets": {
+  "L": {
+   "file": "sweets-L.webp",
+   "w": 450,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "sweets-R.webp",
+   "w": 472,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ },
+ "watermelon": {
+  "L": {
+   "file": "watermelon-L.webp",
+   "w": 368,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  },
+  "R": {
+   "file": "watermelon-R.webp",
+   "w": 409,
+   "h": 270,
+   "foot": [
+    0.5,
+    0.94
+   ]
+  }
+ }
+}
