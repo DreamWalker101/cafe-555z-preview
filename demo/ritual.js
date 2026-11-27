@@ -485,7 +485,8 @@ export async function createRitual({ stage, canvas }) {
     const cx = COALS_X + (1 - enter) * far[0], cy = COALS_Y + hold + (1 - enter) * far[1];
     const placed = p > .675;
     const cxx = placed ? COALS_X : cx, cyy = placed ? COALS_Y : cy;
-    const coalOpacity = p > .583 ? 1 : 0;
+    const cOut = 1 - ss(.925, .962, p);                     // seam: the bowl coals, glow, sparks and smoke leave BEFORE the Flavours pipe takes over (they live on its tray now)
+    const coalOpacity = p > .583 ? cOut : 0;
     for (const c of [coalU, coalL]) { c.position.x = cxx; c.position.y = cyy; c.userData.u.uOpacity.value = coalOpacity; }
     tongs.position.x = COALS_X + jx + (1 - enter) * far[0] + lift * .8 + exitE * far[0];
     tongs.position.y = COALS_Y + jy + hold + (1 - enter) * far[1] + lift + exitE * far[1];
@@ -496,20 +497,20 @@ export async function createRitual({ stage, canvas }) {
     const flick = .5 + .5 * Math.sin(simTime * 9.1) * Math.sin(simTime * 5.3 + 1.7) + (Math.sin(simTime * 23.) * .12);
     coalL.userData.u.uEmis.value = 1 + lit * (.12 + .4 * flick);
     coalU.userData.u.uEmis.value = 1;
-    glow.material.uniforms.uI.value = lit * (.32 + .22 * flick) * (placed ? 1 : 0);
+    glow.material.uniforms.uI.value = lit * cOut * (.32 + .22 * flick) * (placed ? 1 : 0);
     glow.position.x = COALS_X;
     const flood = eio(lin(.69, .80, p));
     const warm = lit * (.35 + .65 * flood);
     room.material.uniforms.uI.value = warm * .07 * (.9 + .1 * flick);
     S.shimmer = lit * (placed ? 1 : 0) * (1 - ss(.82, .88, p));
-    S.sparkRate = lit * (placed ? 1 : 0) * (1 - .45 * ss(.9, .95, p));
-    S.bloomStr = lit * .85;
+    S.sparkRate = lit * cOut * (placed ? 1 : 0);
+    S.bloomStr = lit * .85 * cOut;
     for (const o of partList) { const u = o.userData.u; u.uFlood.value = flood; u.uWarm.value = warm; u.uTime.value = simTime; }
     coalL.userData.u.uDesat.value = 0; coalU.userData.u.uDesat.value = 1 - lit; // lit coals are always colour
     tongs.userData.u.uDesat.value = 1;
     // --- V · Breathe
     S.bubbleRate = ss(.795, .83, p);
-    smokeMat.uniforms.uAlpha.value = ss(.80, .88, p) * (1 - ss(.925, .95, p));
+    smokeMat.uniforms.uAlpha.value = ss(.80, .88, p) * (1 - ss(.9, .94, p));
     smokeMat.uniforms.uGather.value = ss(.88, .93, p);
     smokeMat.uniforms.uTime.value = simTime;
     ringMat.uniforms.uTime.value = simTime;

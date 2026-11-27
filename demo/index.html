@@ -19,7 +19,7 @@ var f=q.get('font');f=/^[abc]$/.test(f||'')?f:'a';d.dataset.font=f;
 var G={b:'Marcellus',c:'DM+Serif+Display:ital@0;1'};
 if(G[f]){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+G[f]+'&display=swap';document.head.appendChild(l);}
 var IDS=['original','amber','emerald','midnight','bidri'],DEFAULT_VASE='bidri',v=q.get('vase');
-v=IDS.indexOf(v)>-1?v:DEFAULT_VASE;window.__vase=v;
+var forced=IDS.indexOf(v)>-1;window.__vaseForced=forced;v=forced?v:DEFAULT_VASE;window.__vase=v;
 window.__vasePath=function(rel){return v==='original'?'assets/'+rel:'assets/vase/'+v+'/'+rel};
 d.dataset.vase=v;})();
 </script>
@@ -31,6 +31,7 @@ d.dataset.vase=v;})();
 <link rel="stylesheet" href="ritual.css">
 <link rel="stylesheet" href="flavours.css">
 <link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="type.css">
 <script type="module" src="menu.js"></script>
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
@@ -728,22 +729,31 @@ d.dataset.vase=v;})();
 <!-- @footer:start -->
 <footer class="site-foot" id="footer">
   <svg class="foot-arcade" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><defs><pattern id="arcadeP" width="56" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V16C0 8 14 4 28 0C42 4 56 8 56 16V30" fill="none" stroke="#D4AF6A" stroke-opacity=".5" stroke-width="1"/><path d="M6 30V17C6 11 16 8 28 5C40 8 50 11 50 17V30" fill="none" stroke="#D4AF6A" stroke-opacity=".22" stroke-width=".8"/></pattern></defs><rect width="100%" height="100%" fill="url(#arcadeP)"/></svg>
-  <div class="foot-in">
-    <div class="foot-brand">
-      <p class="foot-mark"><span class="brand-numerals">555<span class="z">’z</span></span></p>
-      <p class="foot-tag">Cafe · Shisha Lounge</p>
-      <p class="foot-script">Taste of Hyderabad</p>
+  <div class="foot-wrap">
+    <svg class="foot-mono" aria-hidden="true" viewBox="0 0 520 220" preserveAspectRatio="xMinYMid meet"><text x="0" y="190" textLength="520" lengthAdjust="spacingAndGlyphs">555</text></svg>
+    <div class="foot-in">
+      <div class="foot-brand">
+        <p class="foot-mark"><span class="brand-numerals">555<span class="z">’z</span></span></p>
+        <p class="foot-tag">Cafe · Shisha lounge</p>
+        <p class="foot-script">Taste of Hyderabad</p>
+        <a class="foot-cta" href="https://wa.me/440000000000" aria-label="Book on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8L4 20z"/><path d="M9 9.2c.3 2.4 2.4 4.5 5 5.4l1.2-1.2-1.8-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.8L9 9.2z"/></svg>Book<span class="cta-more"> on WhatsApp</span></a>
+      </div>
+      <div class="foot-col foot-visit"><h3>Visit</h3><address data-v="address">[Address line 1]<br>[Town]<br>[Postcode]</address><p><a class="foot-link" href="#" data-v="phone" data-v-href="tel">[Phone]</a></p></div>
+      <div class="foot-col foot-hours"><h3>Hours</h3><p data-v="hoursNote">Mon–Sun 17:00–01:00 (TBC)</p><p class="open-badge sm" data-open-badge><span class="dot" aria-hidden="true">●</span> <span data-open-text>Open now · coals lit</span></p></div>
+      <div class="foot-col foot-follow"><h3>Follow</h3><ul class="socials" id="socials"><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Facebook</a></li><li><a href="#">Google</a></li></ul></div>
     </div>
-    <div class="foot-col"><h3>Find us</h3><address data-v="address">[Address line 1]<br>[Town]<br>[Postcode]</address><p><a href="#" data-v="phone" data-v-href="tel">[Phone]</a></p></div>
-    <div class="foot-col"><h3>Hours</h3><p data-v="hoursNote">Mon–Sun 17:00–01:00 (TBC)</p><p class="open-badge sm" data-open-badge><span class="dot" aria-hidden="true">●</span> <span data-open-text>Open now · coals lit</span></p></div>
-    <div class="foot-col"><h3>Follow</h3><ul class="socials" id="socials"><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Facebook</a></li><li><a href="#">Google</a></li></ul></div>
+    <svg class="foot-pearls" aria-hidden="true"><use href="#s-pearls"/></svg>
+    <div class="tonight" id="tonight">
+      <p class="tn-line"><span class="tn-label">Tonight</span><span class="tn-text" id="tonightText">Doors 17:00 · coals lit until 01:00</span><span class="fives" aria-hidden="true"><i>5</i><i>5</i><i>5</i></span></p>
+      <p class="egg" id="egg" hidden>5:55 — the hour of the three fives. Pull up a chair; we’re glad you’re here.</p>
+    </div>
+    <div class="foot-bar">
+      <p class="foot-legal">18+ · Shisha contains tobacco and is harmful to health<span class="foot-out">Served outdoors only</span></p>
+      <p class="foot-demo">Demo — content to be confirmed</p>
+      <p class="foot-copy">© 2026 555’z Cafe</p>
+      <a class="foot-top" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
   </div>
-  <div class="tonight" id="tonight">
-    <p class="tn-line"><span class="tn-label">Tonight</span><span class="tn-text" id="tonightText">Doors 17:00 · coals lit until 01:00</span><span class="fives" aria-hidden="true"><i>5</i><i>5</i><i>5</i></span></p>
-    <p class="egg" id="egg" hidden>5:55 — the hour of the three fives. Pull up a chair; we’re glad you’re here.</p>
-  </div>
-  <p class="foot-legal">18+ · Shisha contains tobacco and is harmful to health</p>
-  <p class="foot-demo">Demo — content to be confirmed</p>
 </footer>
 <!-- @footer:end -->
 

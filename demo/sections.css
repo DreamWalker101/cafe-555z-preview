@@ -327,7 +327,7 @@ html.rm .nm .th{transition:opacity .25s ease;transform:translate(0,-50%)}
 .courtesies li.is-on{border-top-color:color-mix(in srgb,var(--rose) 55%,var(--line))}
 .courtesies li:nth-child(3) h3{color:color-mix(in srgb,var(--text) 58%,transparent)}
 .courtesies li:nth-child(3).is-on h3{color:var(--accent)}
-html.rm .courtesies li,html.rm .courtesies li *{transition:none}
+html.rm html.rm .courtesies li,html.rm .courtesies li *{transition:none}
 
 /* traced (filled-shape) line art: gold via color, fill not stroke */
 .mm-traced .ln.is-traced{fill:currentColor;stroke:none;color:var(--accent);opacity:.82}
@@ -335,3 +335,10 @@ html.rm .courtesies li,html.rm .courtesies li *{transition:none}
 .mm-traced .mm-mask,.mm-traced .mm-mask *{fill:#fff}
 .mm-traced.mm-ready.mm-on .ln.is-traced{opacity:0}
 .pair-rows dd.has-th>span:not(.nm){margin-right:-54px}
+
+/* ---------- r2 polish: wraps + small consistency ---------- */
+.courtesies li h3{text-wrap:balance}
+.courtesies li p,.sec-lede,.pair-rows dd span,.rev p{text-wrap:pretty}
+.arch-cap{text-wrap:balance}
+.arch p{text-wrap:balance}
+@media (min-width:601px) and (max-width:980px){.pairs{max-width:none}}

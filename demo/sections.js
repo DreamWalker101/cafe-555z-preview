@@ -29,6 +29,14 @@ function status(now) {
 }
 
 /* ---------- fill placeholders from venue.json ---------- */
+/* own-drawn line glyphs for the footer socials (simple, not brand artwork) */
+const SOC_ICONS = {
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4v10.5a3 3 0 1 1-3-3"/><path d="M13 4c.4 2.4 1.9 3.9 4.5 4.2"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 20v-7h2.6l.4-3H14V8.3c0-.9.3-1.3 1.4-1.3H17V4.2C16.6 4.15 15.8 4 15 4c-2.2 0-3.5 1.3-3.5 3.6V10H9v3h2.5v7"/></svg>',
+  google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/></svg>'
+};
 function fillVenue() {
   if (!V) return;
   $$('[data-v="address"]').forEach((el) => { el.replaceChildren(); V.address.lines.forEach((l, i) => { if (i) el.append(document.createElement('br')); el.append(l); }); });
@@ -39,7 +47,7 @@ function fillVenue() {
   $$('[data-v-href="googleUrl"]').forEach((el) => { el.href = V.reviews.googleUrl; });
   $$('a[href^="https://wa.me/"]').forEach((el) => { el.href = 'https://wa.me/' + V.whatsapp; });
   const soc = $('#socials');
-  if (soc && V.socials) soc.replaceChildren(...V.socials.map((s) => { const li = document.createElement('li'), a = document.createElement('a'); a.textContent = s.label; a.href = s.href; if (s.href !== '#') { a.target = '_blank'; a.rel = 'noopener'; } li.append(a); return li; }));
+  if (soc && V.socials) soc.replaceChildren(...V.socials.map((s) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = s.href; a.setAttribute('aria-label', s.label); if (s.href !== '#') { a.target = '_blank'; a.rel = 'noopener'; } a.innerHTML = (SOC_ICONS[s.label.toLowerCase()] || SOC_ICONS.link) + '<span></span>'; $('span', a).textContent = s.label; li.append(a); return li; }));
   const ev = $('#eventList');
   if (ev && V.events) ev.replaceChildren(...V.events.map((e) => { const li = document.createElement('li'); li.className = 'event'; li.dataset.rv = ''; li.innerHTML = '<div class="date"><b></b><i>TBC</i></div><div><h4></h4><p></p></div>'; $('b', li).textContent = e.day; $('h4', li).textContent = e.title; $('p', li).textContent = e.text; return li; }));
   const egg = $('#egg'); if (egg && V.easter) egg.textContent = V.easter.message;
@@ -252,5 +260,5 @@ function lazyFont() {
   lazyFont();
   try { const r = await fetch('data/venue.json'); if (r.ok) V = await r.json(); } catch (e) { console.warn('venue.json not loaded', e); }
   fillVenue(); initChit(); initAnchors(); tick(); setInterval(tick, 20000);
-  whenReady(initReveals); whenReady(initTehzeeb); initThumbs(); initMorph();
+  whenReady(initReveals); whenReady(initTehzeeb); initThumbs(); (() => { const t = $('#table'); if (!t || !('IntersectionObserver' in window)) return initMorph(); const io = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { io.disconnect(); initMorph(); } }, { rootMargin: Math.round(innerHeight * 1.5) + 'px 0px' }); io.observe(t); })();
 })();

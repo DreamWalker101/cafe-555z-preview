@@ -1,31 +1,55 @@
 {
  "L": {
   "file": "coals-tray-L.webp",
-  "w": 320,
-  "h": 221,
+  "w": 407,
+  "h": 243,
   "scale": 0.4,
   "foot": [
    0.5,
-   0.817
+   0.831
+  ],
+  "lit": [
+   [
+    248,
+    152,
+    113
+   ],
+   [
+    161,
+    202,
+    131
+   ]
   ],
   "anchor": [
-   390,
+   372,
    214
   ]
  },
  "R": {
   "file": "coals-tray-R.webp",
-  "w": 324,
-  "h": 201,
+  "w": 359,
+  "h": 236,
   "scale": 0.4,
   "foot": [
    0.5,
-   0.817
+   0.826
+  ],
+  "lit": [
+   [
+    170,
+    145,
+    117
+   ],
+   [
+    255,
+    195,
+    127
+   ]
   ],
   "anchor": [
-   645,
+   650,
    214
   ]
  },
- "note": "anchor/foot in master pipe-cutout px (1024x1536). sprite drawn at scale 0.40 (m/ files at 0.80), pivot = foot fraction of the sprite placed at anchor. tray rim top y=130 (seat.tray_y), tray floor ~y=180-225."
+ "note": "anchor/foot in master pipe-cutout px (1024x1536). sprite drawn at scale 0.40 (m/ files at 0.80), pivot = foot fraction of the sprite placed at anchor. tray rim top y=130 (seat.tray_y), tray floor ~y=180-225. Round2b: each sprite mixes lit (red-hot, from ritual coals-lit) and unlit cubes; 'lit' = [x,y,w] of each lit cube's base contact in sprite px (glow placement)."
 }

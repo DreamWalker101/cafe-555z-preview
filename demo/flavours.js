@@ -1,6 +1,6 @@
 /* Flavours: "the bowl swap". Live pipe (docked right) + typographic flavour list.
    data/menu.json drives everything. Compliance dial: full | menu | venue (menu.json "compliance", ?compliance= override).
-   Hover / focus / tap re-packs the bowl: tobacco tint (WebGL, texture luminance kept), garnish, smoke, glow, note, meters, --accent,
+   Hover / focus / tap re-packs the bowl: tobacco tint (WebGL, texture luminance kept), base arrangements, vase (per family), note, meters, --accent,
    and a window 'flavour:change' CustomEvent. */
 const $ = (s, r = document) => r.querySelector(s);
 const ROOT = document.documentElement;
@@ -43,11 +43,8 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
   const P = (ritM && ritM.parts) || {};
   const part = (k, d) => Object.assign({}, d, P[k] || {});
   const bowlP = part('bowl-packed', { file: 'bowl-packed.png', w: 914, h: 1011, scale: .255, pivot: [.5, 1], anchor: [511, 36] });
-  const coalP = part('coals-lit', { file: 'coals-lit.png', w: 1092, h: 504, scale: .163, pivot: [.5, .8], anchor: [511, -145] });
   const place = (p, scale) => { const s = p.scale * (scale || 1), w = p.w * s, h = p.h * s; return { w, h, x: p.anchor[0] - p.pivot[0] * w, y: PAD + p.anchor[1] - p.pivot[1] * h }; };
-  const bowlR = place(bowlP), coalsR = place(coalP, .62);
-  const coalCx = 511, coalCy = -178;                      // coals sit back on the mound so the tint stays readable
-  coalsR.x = coalCx - coalsR.w / 2; coalsR.y = PAD + coalCy - coalsR.h * coalP.pivot[1];
+  const bowlR = place(bowlP);
 
   /* ---------- optional flavour assets (bowl mask, garnish sprites, pineapple head) ---------- */
   const fm = flM || {};
@@ -78,6 +75,7 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
   world.style.width = MW + 'px'; world.style.height = PAD + MH + 'px';
   const abs = (e, x, y, w, h) => { e.style.left = x + 'px'; e.style.top = y + 'px'; if (w) e.style.width = w + 'px'; if (h) e.style.height = h + 'px'; return e; };
   const pipeImg = abs(el('img', 'fl-p', { alt: '', draggable: 'false' }), 0, PAD, MW, MH);   // src set on activation (lazy)
+  const pipeImg2 = abs(el('img', 'fl-p fl-p2', { alt: '', draggable: 'false' }), 0, PAD, MW, MH);   // incoming vase variant: fades in on top, then becomes the base
   // frost + ice cubes over the vase (masked by the pipe cut-out itself)
   const VX = 240, VY = 880, VW = 540, VH = 640;
   const frost = abs(el('div', 'fl-frost'), VX, PAD + VY, VW, VH);
@@ -104,21 +102,11 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
   const tintDiv = el('div', 'fl-tint'); tintDiv.style.cssText = 'position:absolute;inset:0;display:none';
   bowlBox.append(bowlImg, tintDiv);
   const pineImg = abs(el('img', null, { alt: '', draggable: 'false' }), 0, 0); pineImg.style.display = 'none';
-  const coalsImg = abs(el('img', null, { alt: '', draggable: 'false' }), coalsR.x, coalsR.y, coalsR.w, coalsR.h);
-  const ember = abs(el('div', 'fl-ember'), coalsR.x - coalsR.w * .45, coalsR.y - coalsR.h * .5, coalsR.w * 1.9, coalsR.h * 2.4);
-  const smokeCv = el('canvas', 'fl-smoke');
-  const SMW = 640, SMH = 520, SMX = coalCx - SMW / 2, SMY = PAD + coalCy - SMH + 40;
-  abs(smokeCv, SMX, SMY, SMW, SMH);
-  function moveCoals(cx, cy, w) {                          // cy = world y of the coals' pivot point
-    const h = w * coalP.h / coalP.w;
-    abs(coalsImg, cx - w / 2, cy - h * coalP.pivot[1], w, h);
-    abs(ember, cx - w * .95, cy - h * coalP.pivot[1] - h * .5, w * 1.9, h * 2.4);
-    abs(smokeCv, cx - SMW / 2, cy - SMH + 40, SMW, SMH);
-  }
   /* base layers: fruit arrangements sit BEHIND the pipe (lower z, partly occluded by the vase); tray coals + the ice tuck sit in front */
   const arrBack = abs(el('div', 'fl-arrlayer'), 0, 0, MW, PAD + MH), arrFront = abs(el('div', 'fl-arrlayer'), 0, 0, MW, PAD + MH);
-  const trayLayer = abs(el('div', 'fl-arrlayer'), 0, 0, MW, PAD + MH);
-  world.append(arrBack, pipeImg, trayLayer, frost, arrFront, bowlBox, pineImg, ember, coalsImg, smokeCv);
+  const trayGlow = abs(el('div', 'fl-trayglow'), 0, PAD, MW, MH);          // warm brass reflection under the lit tray coals (masked to the pipe's own alpha)
+  const trayLayer = abs(el('div', 'fl-arrlayer fl-traylayer'), 0, 0, MW, PAD + MH);
+  world.append(arrBack, pipeImg, pipeImg2, trayGlow, trayLayer, frost, arrFront, bowlBox, pineImg);
 
   /* ---------- bowl tint: WebGL (luminance-preserving), CSS blend fallback ---------- */
   const TINT_STR = .32;                                      // flavour strength on the tobacco mound (25-35%)
@@ -192,35 +180,6 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     tint.dirty = e < 1 || st < 1;
   }
 
-  /* ---------- smoke: soft stylised wisps, low opacity, no bloom ---------- */
-  const sctx = smokeCv.getContext('2d');
-  const puffs = Array.from({ length: 20 }, (_, i) => ({ ph: i / 20, sp: .75 + ((i * 37) % 10) / 20, sw: ((i * 53) % 17) / 17 * 6.28, am: 14 + ((i * 29) % 12) * 2.4, r0: 9 + (i % 4) * 2.5, grow: 34 + ((i * 17) % 9) * 5 }));
-  const smoke = { from: [235, 235, 225], to: [235, 235, 225], t0: -1e9, ice: 0, iceTo: 0, iceFrom: 0, k: .5 };
-  let smokeScale = .5;
-  function sizeSmoke(k) {
-    smokeScale = cl(k * Math.min(devicePixelRatio || 1, 2) * .8, .2, 1);
-    smokeCv.width = Math.round(SMW * smokeScale); smokeCv.height = Math.round(SMH * smokeScale);
-  }
-  function drawSmoke(now) {
-    const e = RM ? 1 : eo(cl((now - smoke.t0) / 350));
-    let col = lerpC(smoke.from, smoke.to, e); const ice = smoke.iceFrom + (smoke.iceTo - smoke.iceFrom) * e;
-    col = lerpC(col, [218, 238, 255], ice * .5);
-    const g = sctx; g.setTransform(smokeScale, 0, 0, smokeScale, 0, 0); g.clearRect(0, 0, SMW, SMH);
-    const T = RM ? 3.2 : now / 1000;
-    const base = [SMW / 2, SMH - 40], H = SMH - 70;
-    for (const p of puffs) {
-      const t = ((T * .085 * p.sp + p.ph) % 1 + 1) % 1;
-      const y = base[1] - t * H, w = Math.sin(t * 5.2 + p.sw + T * .35 * (RM ? 0 : 1)) * p.am * (.25 + t);
-      const x = base[0] + w + (t * 22) * Math.sin(p.sw);
-      const r = p.r0 + p.grow * t, a = Math.sin(Math.PI * Math.pow(t, .72)) * (.115 + ice * .02) * (.55 + .45 * Math.min(1, t * 4));
-      if (a < .004) continue;
-      g.save(); g.translate(x, y); g.scale(.72 + t * .1, 1.5);
-      const gr = g.createRadialGradient(0, 0, 0, 0, 0, r);
-      const c = css(col); gr.addColorStop(0, c.replace('rgb', 'rgba').replace(')', `,${a.toFixed(3)})`)); gr.addColorStop(.55, c.replace('rgb', 'rgba').replace(')', `,${(a * .45).toFixed(3)})`)); gr.addColorStop(1, c.replace('rgb', 'rgba').replace(')', ',0)'));
-      g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill(); g.restore();
-    }
-  }
-
   /* ---------- layout + scroll sync ----------
      The pipe lives in ONE fixed layer (#fl-fix). From the ritual's last ~4% it is the only pipe on screen:
        dock view  = ritual.dockRect() (viewport px of the docked pipe image; falls back to the final view when absent)
@@ -255,14 +214,14 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
   }
   const pan = { t0: -1e9, dur: 1500 };                      // phones: brief dip down to the frosted vase when Ice Pipe goes on
   const panAmt = (now) => { const t = (now - pan.t0) / pan.dur; if (t < 0 || t >= 1) return 0; return t < .2 ? eo(t / .2) : t < .8 ? 1 : eo((1 - t) / .2); };
-  let lastE = -1, lastKey = '';
+  let lastE = -1, lastKey = '', lastEntry = 1, rit0 = false;
   function apply(now) {
     const V = innerHeight, sec = section.getBoundingClientRect(), top = sec.top, bot = sec.bottom;
     const d = window.__demo, rit = d && d.ritual && d.heroLen && d.ritLen ? d : null;
     if (rit && !dockR && dockTried < 400) { dockTried++; dockR = readDock(); }
-    const fin = finalView();
+    const fin = finalView(); rit0 = !!rit;
     let a, ht = 0;
-    const e = cl(1 - top / V);                               // entry progress: 0 = section top at viewport bottom, 1 = at viewport top
+    const e = lastEntry = cl(1 - top / V);                  // entry progress: 0 = section top at viewport bottom, 1 = at viewport top
     if (rit) { const H = d.heroLen(), RL = d.ritLen(); a = ss(.955, .975, (scrollY - H) / RL); }
     else { a = top < V && bot > 0 ? 1 : 0; ht = Math.max(0, top); }
     if (mode === 'venue' && mobile()) a *= 1 - ss(.04, .4, -top / V);       // short venue copy scrolls up through the stacked pipe band: fade the pipe out instead of overlapping it
@@ -276,6 +235,7 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     hh = Math.min(hh, Math.max(0, bot));
     const cx = tx + 511 * k, cy = ty + PAD * k;
     const key = [a.toFixed(3), hh.toFixed(1), ht.toFixed(1), k.toFixed(4), tx.toFixed(1), ty.toFixed(1), e.toFixed(3)].join();
+    if (rit && dockR && !FORCED && VS.ready) { const w = wantVase(); if (w !== VS.want) setVase(w, e < .02 && !VS.busy); }
     if (key === lastKey) return; lastKey = key;
     K = k;
     fix.style.opacity = a.toFixed(3); fix.style.visibility = a < .002 ? 'hidden' : 'visible';
@@ -286,6 +246,8 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     if (a > .98 && e > .85) fix.dataset.live = '1'; else delete fix.dataset.live;
     world.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(4)})`;
   }
+  /* scrolling back up into the ritual: the Flavours pipe reverts to the default family's vase (== the ritual's) before the reverse handoff, so no vase pops at the seam */
+  const wantVase = () => (rit0 && lastEntry < .5 ? vaseOf(dflt.family) : vaseOf(S.fam));
   function placeToggles() {
     const slot = $('#fl-tog-slot'), want = slotMode() ? slot : fix;
     if (togEl.parentNode !== want) want.appendChild(togEl);
@@ -296,9 +258,9 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     fix.style.setProperty('--fl-hc', hcPx + 'px'); section.style.setProperty('--fl-hc', hcPx + 'px');
     dockR = null; dockTried = 0; lastKey = ''; placeToggles();
     const kmax = Math.max(fin.k, (readDock() || fin).k);
-    sizeBowlCanvas(kmax); sizeSmoke(kmax);
+    sizeBowlCanvas(kmax);
     apply(performance.now());
-    tint.dirty = true; if (RM) { drawBowl(performance.now()); drawSmoke(performance.now()); }
+    tint.dirty = true; if (RM) drawBowl(performance.now());
   }
 
   /* ---------- UI build ---------- */
@@ -324,7 +286,7 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
 
   const icon = (f) => `<img src="${AS}icons/${f.id}.webp" alt="" width="24" height="24" draggable="false" loading="lazy" onload="this.parentNode.classList.add('ic')" onerror="this.remove()">`;
   function renderFamily(fid, animate) {
-    S.fam = fid;
+    S.fam = fid; syncVase();
     tabsEl.querySelectorAll('.fl-tab').forEach((b) => { const on = b.dataset.fam === fid; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     const list = flav.filter((f) => f.family === fid);
     listEl.innerHTML = ''; carEl.innerHTML = '';
@@ -349,10 +311,11 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
   }
 
   /* ---------- the swap ---------- */
+  let syncVase = () => {};
   /* ---- base arrangements (L + R behind the vase), tray coals, ice tuck ---- */
   const ARRKEYS = new Set('apple peach cherry pomegranate grapes kiwi strawberry raspberry blueberry blackcurrant berries mint lemon lime orange watermelon melon guava coconut mango lychee paan rose sweets'.split(' '));
-  const AR = { FW: 345, HMAX: 250, EDGE: 168, TUCK: .2, GY: PAD + 1502, IN: 150, UP: -30, MS: RM ? 450 : 820 };       // heap width (~0.93x the vase foot), max height, vase-foot half width at the floor, share of the heap tucked behind the vase, ground line, slide-in distance / rise (world px), tween ms
-  const arrItems = []; let arrSig = '', arrTok = 0, arrLast = 0;
+  const AR = { FW: 345, HMAX: 250, EDGE: 168, TUCK: .2, GY: PAD + 1502, IN: 150, UP: -30, IN: RM ? 180 : 420, OUT: RM ? 120 : 250 };       // heap width (~0.93x the vase foot), max height, vase-foot half width at the floor, share of the heap tucked behind the vase, ground line, slide-in distance / rise (world px), tween ms
+  const arrItems = []; let arrSig = '', arrTok = 0;
   const hasArr = (k) => !!(arrM && arrM.ready && arrM.ready.includes(k) && arrM[k]);
   function shadowEl(cx, cy, w, h) { const e = el('i', 'fl-arr-sh'); e.style.cssText = `left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px`; return e; }
   async function buildArr(side, key) {                     // side: -1 left, +1 right; key: arrangement key
@@ -386,20 +349,31 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     return wrap;
   }
   const easeS = (v) => v * v * (3 - 2 * v);
-  function paintArr(o) {                                   // v: 0 = tucked behind the vase (hidden), 1 = at rest
-    const e = easeS(o.v), k = 1 - e;
-    o.el.style.opacity = easeS(cl(o.v * 1.15)).toFixed(3);
+  const bez = (x1, y1, x2, y2) => (x) => {                  // cubic-bezier easing (Newton + bisection)
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    let t = x; for (let i = 0; i < 6; i++) { const e = ((ax * t + bx) * t + cx) * t - x, d = (3 * ax * t + 2 * bx) * t + cx; if (Math.abs(e) < 1e-4 || Math.abs(d) < 1e-6) break; t -= e / d; }
+    t = cl(t); return ((ay * t + by) * t + cy) * t;
+  };
+  const easePop = bez(.34, 1.45, .64, 1), easeIn = bez(.5, 0, 1, .8);   // incoming: ~4% overshoot; outgoing: ease-in
+  function paintArr(o) {                                   // o.d: 0 = tucked behind the vase (hidden), 1 = at rest (may overshoot a hair while popping in)
+    const e = o.d, k = 1 - e, op = o.out ? o.d : easeS(cl(o.d * 1.6));
+    o.el.style.opacity = cl(op).toFixed(3);
     o.el.style.transform = RM ? 'none' : o.side === 0 ? `translateY(${(16 * k).toFixed(2)}px) scale(${(.96 + .04 * e).toFixed(4)})` : `translate(${(-o.side * AR.IN * k).toFixed(2)}px,${(AR.UP * k).toFixed(2)}px) scale(${(.93 + .07 * e).toFixed(4)})`;
   }
   function stepArr(now) {
-    if (!arrItems.length) { arrLast = 0; return; }
-    const dt = arrLast ? Math.min(64, now - arrLast) : 16; arrLast = now;
+    if (!arrItems.length) return;
     for (let i = arrItems.length - 1; i >= 0; i--) {
-      const o = arrItems[i], d = dt / AR.MS;
-      if (o.tgt) { if (o.v < 1) { o.v = Math.min(1, o.v + d); paintArr(o); } } else { o.v = Math.max(0, o.v - d); paintArr(o); if (o.v <= 0) { o.el.remove(); arrItems.splice(i, 1); } }
+      const o = arrItems[i];
+      if (o.out) {                                          // retreat from wherever it was (interrupt-safe: rebased on the displayed value)
+        const t = cl((now - o.t0) / AR.OUT); o.d = o.from * (1 - easeIn(t)); paintArr(o);
+        if (t >= 1) { o.el.remove(); arrItems.splice(i, 1); }
+      } else if (o.d !== 1 || o.t0 > 0) {
+        const t = cl((now - o.t0) / AR.IN); o.d = RM ? t : easePop(t); paintArr(o); if (t >= 1) { o.d = 1; o.t0 = 0; paintArr(o); }
+      }
     }
   }
-  function dropArr(instant) { arrItems.forEach((o) => { o.tgt = 0; if (instant) o.v = 0; }); if (instant) stepArr(arrLast || performance.now()); }
+  function dropArr(instant) { const now = performance.now(); arrItems.forEach((o) => { if (o.out) return; o.out = true; o.from = o.d; o.t0 = instant ? now - AR.OUT : now; }); if (instant) stepArr(now); }
   async function setGarnish(f) {
     const tok = ++arrTok;
     const keys = mode === 'venue' || !f ? [] : f.garnish.filter((k) => ARRKEYS.has(k));
@@ -411,30 +385,55 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     if (tok !== arrTok) return;                             // a newer flavour took over while loading
     [[l, -1, arrBack], [r, 1, arrBack], [ic, 0, arrFront]].forEach(([e, side, layer]) => {
       if (!e) return; layer.appendChild(e);
-      const o = { el: e, side, v: 0, tgt: 1 }; arrItems.push(o); paintArr(o);
+      const o = { el: e, side, d: 0, out: false, from: 0, t0: performance.now() }; arrItems.push(o); paintArr(o);
     });
-    while (arrItems.length > 8) { const i = arrItems.findIndex((o) => !o.tgt); if (i < 0) break; arrItems[i].el.remove(); arrItems.splice(i, 1); }
+    while (arrItems.length > 8) { const i = arrItems.findIndex((o) => o.out); if (i < 0) break; arrItems[i].el.remove(); arrItems.splice(i, 1); }
   }
-  (function trayCoals() {
+  (function trayCoals() {                                  // mixed lit + unlit cubes on the tray, each side different; warm brass reflection under the lit ones
     const half = smallScreen();
-    const spec = (s) => (trayM && (trayM[s] || trayM['coals-tray-' + s] || (trayM.items && trayM.items[s]))) || null;
-    ['L', 'R'].forEach((s) => {
-      const sd = s === 'L' ? -1 : 1, t = spec(s);
+    const spec = (sd) => (trayM && (trayM[sd] || trayM['coals-tray-' + sd] || (trayM.items && trayM.items[sd]))) || null;
+    ['L', 'R'].forEach((sd) => {
+      const t = spec(sd), sg = sd === 'L' ? -1 : 1;
       if (t && t.w && t.anchor) {
-        const sc = t.scale || .4, w = t.w * sc, h = t.h * sc, ft = t.foot || [.5, .82];
-        const i = abs(el('img', 'fl-tray', { alt: '', draggable: 'false' }), t.anchor[0] - ft[0] * w, PAD + t.anchor[1] - ft[1] * h, w, h);
-        i.src = AS + 'tray/' + (half ? 'm/' : '') + (t.file || 'coals-tray-' + s + '.webp'); i.onerror = () => { i.style.display = 'none'; css3(); }; trayLayer.appendChild(i); return;
+        const sc = t.scale || .4, w = t.w * sc, h = t.h * sc, ft = t.foot || [.5, .82], x0 = t.anchor[0] - ft[0] * w, y0 = PAD + t.anchor[1] - ft[1] * h;
+        (t.lit || []).forEach(([lx, ly, lw], n) => {          // glow: flat ellipse on the tray plane at each lit cube's base
+          const gw = lw * sc * 2.5, gh = gw * .3, g = el('i', 'fl-tg'); g.style.cssText = `left:${x0 + lx * sc - gw / 2}px;top:${y0 + ly * sc - gh * .62}px;width:${gw}px;height:${gh}px;animation-delay:${(-(n * 2.1 + (sg > 0 ? 1.3 : 0))).toFixed(1)}s`;
+          trayGlow.appendChild(g);
+        });
+        const i = abs(el('img', 'fl-tray', { alt: '', draggable: 'false' }), x0, y0, w, h);
+        i.src = AS + 'tray/' + (half ? 'm/' : '') + (t.file || 'coals-tray-' + sd + '.webp'); i.onerror = () => { i.style.display = 'none'; css3(); }; trayLayer.appendChild(i); return;
       }
       css3();
       function css3() {                                    // fallback: three unlit coal cubes drawn in CSS
-        if (trayLayer.querySelector('.fl-coal[data-s="' + s + '"]')) return;
-        [[112, 178, 13, 1], [162, 172, -9, 1], [136, 154, 4, 0]].forEach(([dx, y, rot, front]) => {
-          const c = el('i', 'fl-coal', { 'data-s': s }); c.style.cssText = `left:${511 + sd * dx - 25}px;top:${PAD + y - 19}px;transform:rotate(${rot}deg)`; trayLayer.appendChild(c);
+        if (trayLayer.querySelector('.fl-coal[data-s="' + sd + '"]')) return;
+        [[112, 178, 13], [162, 172, -9], [136, 154, 4]].forEach(([dx, y, rot]) => {
+          const c = el('i', 'fl-coal', { 'data-s': sd }); c.style.cssText = `left:${511 + sg * dx - 25}px;top:${PAD + y - 19}px;transform:rotate(${rot}deg)`; trayLayer.appendChild(c);
         });
       }
     });
   })();
 
+  /* ---------- vase per family: orchard=bidri (== the ritual's), berry=midnight, cool=emerald, tropical=amber, signature=original; ?vase= locks one ---------- */
+  const FAMVASE = { orchard: 'bidri', berry: 'midnight', cool: 'emerald', tropical: 'amber', signature: 'original' };
+  const DEFVASE = window.__vase || 'bidri', FORCED = !!window.__vaseForced;
+  const vaseOf = (fam) => (FORCED ? DEFVASE : FAMVASE[fam] || DEFVASE);
+  const vaseUrl = (id) => { const vn = 'fl/pipe-cutout' + (smallScreen() ? '-h' : '') + '.webp'; return id === 'original' ? 'assets/' + vn : 'assets/vase/' + id + '/' + vn; };
+  const vaseCache = {}; const vaseLoad = (id) => vaseCache[id] || (vaseCache[id] = loadImg(vaseUrl(id)).then((im) => im || loadImg('assets/fl/pipe-cutout' + (smallScreen() ? '-h' : '') + '.webp')));
+  const VS = { cur: null, want: null, busy: false, ready: false };
+  function preloadVases() { if (FORCED) return; Object.values(FAMVASE).forEach((id) => { if (id !== VS.cur) vaseLoad(id); }); }
+  async function vaseSwap() {                              // crossfade to VS.want (incoming fades in ON TOP of the opaque outgoing: no blank/dim frame)
+    if (!VS.ready || VS.busy || VS.want === VS.cur) return;
+    VS.busy = true; const id = VS.want, im = await vaseLoad(id);
+    if (!im || id !== VS.want) { VS.busy = false; if (VS.want !== VS.cur) vaseSwap(); return; }
+    pipeImg2.src = im.src; await Promise.race([pipeImg2.decode().catch(() => {}), new Promise((r) => setTimeout(r, 220))]);   // bounded: never let a slow decode stall the swap
+    const done = () => { pipeImg.src = im.src; pipeImg2.style.transition = 'none'; pipeImg2.style.opacity = '0'; VS.cur = id; VS.busy = false; if (VS.want !== VS.cur) vaseSwap(); };
+    if (RM || !(fix.style.visibility !== 'hidden')) { pipeImg2.style.transition = 'none'; pipeImg2.style.opacity = '0'; done(); return; }
+    pipeImg2.style.transition = ''; void pipeImg2.offsetWidth; pipeImg2.style.opacity = '1';
+    setTimeout(() => { if (pipeImg.src !== im.src) pipeImg.src = im.src; requestAnimationFrame(() => requestAnimationFrame(done)); }, 470);
+  }
+  const setVase = (id, snap) => { VS.want = id; if (snap && !VS.busy && VS.ready) { /* instant */ const im = vaseCache[id]; if (im) im.then((m) => { if (m && VS.want === id && !VS.busy) { pipeImg.src = m.src; VS.cur = id; } }); return; } vaseSwap(); };
+
+  syncVase = () => { if (!VS.ready) return; setVase(wantVase()); };
   const NEUTRAL = { leaf: [150, 118, 84], smoke: [236, 232, 220], glow: '#D4AF6A' };
   function setFlavour(id, src) {
     const f = byId[id]; if (!f || mode === 'venue') return;
@@ -445,9 +444,6 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     const now = performance.now(), prevCol = lerpC(tint.from, tint.to, tint.t0 < 0 ? 1 : eo(cl((now - tint.t0) / Math.max(1, tint.dur))));
     const e = tint.t0 < 0 ? 1 : eo(cl((now - tint.t0) / Math.max(1, tint.dur)));
     tint.from = prevCol; tint.amtFrom = tint.amtFrom + (tint.amtTo - tint.amtFrom) * e; tint.to = hex(f.colors.leaf); tint.amtTo = 1; tint.t0 = now; tint.dirty = true; SET.st = now;
-    const sPrev = lerpC(smoke.from, smoke.to, RM ? 1 : eo(cl((now - smoke.t0) / 350)));
-    smoke.iceFrom = smoke.iceFrom + (smoke.iceTo - smoke.iceFrom) * (RM ? 1 : eo(cl((now - smoke.t0) / 350)));
-    smoke.from = sPrev; smoke.to = hex(f.colors.smoke); smoke.iceTo = S.ice ? 1 : 0; smoke.t0 = now;
     setGarnish(f);
     // glow + accent
     section.style.setProperty('--fl-glow', f.colors.glow); section.style.setProperty('--fl-ink', f.colors.glow);
@@ -479,7 +475,6 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     const sw = togEl.querySelector(`[data-x="${id}"]`); if (sw) sw.setAttribute('aria-checked', on);
     if (id === 'ice-pipe') {
       S.ice = on; pipeBox.classList.toggle('is-ice', on); const now = performance.now();
-      smoke.iceFrom = smoke.iceFrom + (smoke.iceTo - smoke.iceFrom) * (RM ? 1 : eo(cl((now - smoke.t0) / 350))); smoke.from = lerpC(smoke.from, smoke.to, RM ? 1 : eo(cl((now - smoke.t0) / 350))); smoke.iceTo = on ? 1 : 0; smoke.t0 = now;
       if (on && mobile()) { pan.t0 = RM ? -1e9 : now; lastKey = ''; }          // phones: the vase is cropped, so dip down to it for ~1.2s
     } else if (id === 'pineapple-head') {
       S.pine = on;
@@ -487,9 +482,8 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
       if (on && info) {
         const pr = place({ scale: info.scale || bowlP.scale, w: info.w || 900, h: info.h || 900, pivot: info.pivot || [.5, 1], anchor: info.anchor || bowlP.anchor });
         pineImg.src = FL + (info.file || 'pineapple-head.png'); abs(pineImg, pr.x, pr.y, pr.w, pr.h); pineImg.style.display = 'block'; bowlBox.style.visibility = 'hidden';
-        const fc = info.foil || [.5, .3]; moveCoals(pr.x + fc[0] * pr.w, pr.y + fc[1] * pr.h + 14, pr.w * .6);
         if (!RM) pineImg.animate([{ transform: 'translateY(-14px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)' });
-      } else { pineImg.style.display = 'none'; bowlBox.style.visibility = 'visible'; moveCoals(coalCx, PAD + coalCy, coalsR.w); SET.st = performance.now(); tint.dirty = true; }
+      } else { pineImg.style.display = 'none'; bowlBox.style.visibility = 'visible'; SET.st = performance.now(); tint.dirty = true; }
     }
     emit();
   }
@@ -549,12 +543,11 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
   async function load() {
     if (loaded) return; loaded = true;
     const half = smallScreen();
-    const vn = 'fl/pipe-cutout' + (half ? '-h' : '') + '.webp', fb = 'assets/' + vn;
-    let vurl = fb;
-    if (window.__vasePath) { const vp = window.__vasePath(vn); if (vp !== fb && await loadImg(vp)) vurl = vp; }     // vase variant, falling back to the original
-    pipeImg.src = vurl;
-    const mu = `url(${vurl})`; frost.style.webkitMaskImage = frost.style.maskImage = mu;
-    bowlImg.src = webp('bowl-packed', half); coalsImg.src = webp('coals-lit', half);
+    const fb = 'assets/fl/pipe-cutout' + (half ? '-h' : '') + '.webp', vid = wantVase();
+    const vim = await vaseLoad(vid);
+    pipeImg.src = vim ? vim.src : fb; VS.cur = VS.want = vid; VS.ready = true;
+    const mu = `url(${fb})`; frost.style.webkitMaskImage = frost.style.maskImage = mu; trayGlow.style.webkitMaskImage = trayGlow.style.maskImage = mu;
+    bowlImg.src = webp('bowl-packed', half);
     [bowlTex, maskTex] = await Promise.all([loadImg(webp('bowl-packed', half)), loadImg(maskUrl)]);
     tint.gl = initGL();
     if (!tint.gl) {                                        // CSS fallback: the bowl image + a masked colour-blend layer
@@ -565,6 +558,8 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     bowlPx = 0; layout(); activate(); tint.dirty = true;
     ROOT.dataset.flAssets = '1';
   }
+  new IntersectionObserver(([en]) => { if (en.isIntersecting && VS.ready) { (window.requestIdleCallback || setTimeout)(preloadVases); } }, { threshold: .05 }).observe(section);   // other four vases: only once Flavours is actually in view
+  tabsEl.addEventListener('pointerenter', preloadVases, { once: true }); tabsEl.addEventListener('focusin', preloadVases, { once: true });
   const lazyMargin = () => Math.round(innerHeight * 1.5) + 'px 0px';
   if ('IntersectionObserver' in window) { const lio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { lio.disconnect(); load(); } }, { rootMargin: lazyMargin() }); lio.observe(section); } else load();
   function frame(now) {
@@ -573,7 +568,6 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
     apply(now); stepArr(now);
     if (!live) return;
     if (tint.dirty) drawBowl(now);
-    if (!RM) drawSmoke(now); else if (smoke.t0 > -1e8 && now - smoke.t0 < 60) drawSmoke(now);
   }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
   addEventListener('orientationchange', () => setTimeout(layout, 300));
@@ -582,15 +576,15 @@ const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() =
   layout();
   const t0 = performance.now();
   if (mode === 'venue') {
-    tint.amtTo = tint.amt = tint.amtFrom = 0; tint.from = tint.to = NEUTRAL.leaf; smoke.from = smoke.to = NEUTRAL.smoke;
+    tint.amtTo = tint.amt = tint.amtFrom = 0; tint.from = tint.to = NEUTRAL.leaf;
     section.style.setProperty('--fl-glow', NEUTRAL.glow); section.style.setProperty('--fl-ink', NEUTRAL.glow);
     tint.dirty = true; emit();
   } else {
     renderFamily(dflt.family, false); setFlavour(dflt.id, 'init');
-    tint.t0 = -1e9; smoke.t0 = -1e9; SET.st = -1e9;                          // default shows immediately, no transition on load
+    tint.t0 = -1e9; SET.st = -1e9;                          // default shows immediately, no transition on load
   }
-  drawBowl(t0); drawSmoke(t0);
+  drawBowl(t0);
   requestAnimationFrame(frame);
-  window.__fl = { AR, arrItems, setFlavour, setExtra, S, tint, layout, load, mode: () => mode, byId, pan };
+  window.__fl = { VS, FAMVASE, AR, arrItems, setFlavour, setExtra, S, tint, layout, load, mode: () => mode, byId, pan };
   ROOT.dataset.flReady = '1';
 })();
